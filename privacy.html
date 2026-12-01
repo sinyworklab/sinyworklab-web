@@ -7,21 +7,44 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = { darkMode: 'class' };
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
   </script>
   <style>
     body {
       font-family: 'Noto Sans KR', 'Inter', sans-serif;
       color: #0F172A;
       background-color: #FAFAFA;
+      overflow-x: hidden;
       word-break: keep-all;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+    html[lang="ja"] body, html[lang="zh-CN"] body {
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
     html.dark body { color: #F8FAFC; background-color: #020617; }
-    .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); }
+    .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
     html.dark .glass-nav { background: rgba(15, 23, 42, 0.9); }
+    .policy-card {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    .policy-card code {
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -35,34 +58,39 @@
         <span class="font-black text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">SINYWORK LAB</span>
       </a>
 
-      <div class="flex items-center gap-2 sm:gap-2.5">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <button
           id="themeToggleBtn"
           type="button"
           aria-label="Toggle Light Mode"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer shrink-0"
         >
           <i data-lucide="moon" class="w-3.5 h-3.5 text-indigo-600 dark:hidden"></i>
           <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400 hidden dark:inline-block"></i>
           <span class="hidden sm:inline">라이트모드</span>
         </button>
 
-        <select id="privacyLang" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none cursor-pointer">
-          <option value="ko">한국어</option>
-          <option value="en">English</option>
-        </select>
+        <div class="relative inline-flex items-center shrink-0">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 absolute left-2.5 pointer-events-none"></i>
+          <select id="privacyLang" aria-label="Language Selector" class="pl-7 pr-6 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none cursor-pointer">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh-CN">简体中文</option>
+          </select>
+        </div>
 
-        <a href="index.html" class="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:underline shrink-0 ml-1">← 홈으로</a>
+        <a id="backHomeLink" href="index.html" class="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:underline shrink-0 ml-1 whitespace-nowrap">← 홈으로</a>
       </div>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
     <!-- 한국어 본문 -->
-    <div id="privacy-ko" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 sm:p-10 shadow-xs space-y-8 transition-colors">
+    <div id="privacy-ko" class="policy-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-8 transition-colors">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
         <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold mb-2">PRIVACY POLICY</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">개인정보 처리방침</h1>
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">개인정보 처리방침</h1>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">시행일: 2026년 11월 21일 · 개인정보 보호책임자: SINYWORK LAB (sinyworklab@gmail.com)</p>
       </div>
 
@@ -94,10 +122,10 @@
     </div>
 
     <!-- 영어 본문 -->
-    <div id="privacy-en" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 sm:p-10 shadow-xs space-y-8 transition-colors">
+    <div id="privacy-en" class="policy-card hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-8 transition-colors">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
         <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold mb-2">PRIVACY POLICY</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Privacy Policy</h1>
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">Privacy Policy</h1>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Effective Date: November 21, 2026 · Data Controller: SINYWORK LAB (sinyworklab@gmail.com)</p>
       </div>
 
@@ -125,15 +153,83 @@
         <p>For any privacy inquiries or data deletion requests, contact us at <a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a>.</p>
       </section>
     </div>
+
+    <!-- 일본어 본문 -->
+    <div id="privacy-ja" class="policy-card hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-8 transition-colors">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold mb-2">PRIVACY POLICY</span>
+        <h1 class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">プライバシーポリシー</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">施行日：2026年11月21日 ・ 個人情報管理責任者：SINYWORK LAB（sinyworklab@gmail.com）</p>
+      </div>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 sm:p-5">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-emerald-300">1. 業務データの100%ローカル保存原則（外部サーバー送信なし）</h2>
+        <p>SINYWORK LAB のデスクトップソフトウェア（MEMTODO、FINDRUN）は、お客様が作成したメモ内容、タスク一覧、添付ファイル・フォルダパス、インデックス情報を<strong>外部クラウドサーバーへ送信・収集することは一切ありません</strong>。すべてのデータはお客様ご自身の PC/Mac 内のローカルストレージ（<code class="bg-white/80 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-xs">storage.json</code>）にのみ安全に保存されます。</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">2. ライセンス発行のための最小限の収集情報と利用目的</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>収集項目：</strong>購入者のメールアドレス、注文番号（Order ID）、16桁のデバイスコード（HWID）、お問い合わせ履歴</li>
+          <li><strong>利用目的：</strong>MEMTODO PRO 永久ライセンスキーの生成・送付、端末故障・交換時の例外的再発行履歴の確認、ライセンス再案内および技術サポート</li>
+          <li><strong>保管期間：</strong>永久ライセンスのサポートおよび再発行確認のために必要な期間のみ安全に保管し、ご本人から削除要請があった場合は速やかに破棄します（法令上の保存義務がある場合を除く）。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">3. 決済処理について</h2>
+        <p>クレジットカードおよび Apple Pay によるオンライン決済は、公式決済代行事業者（Merchant of Record）である <strong>Polar (polar.sh)</strong> により暗号化され安全に処理されます。SINYWORK LAB がクレジットカード番号や口座暗証番号等の金融情報を直接取得・保存することはありません。</p>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">4. お問い合わせ窓口</h2>
+        <p>個人情報の開示・訂正・削除のご請求やご質問は、下記公式メールアドレスまでご連絡ください。</p>
+        <p class="font-bold text-slate-900 dark:text-white">• 公式メール：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 underline">sinyworklab@gmail.com</a></p>
+      </section>
+    </div>
+
+    <!-- 중국어(간체) 본문 -->
+    <div id="privacy-zh-CN" class="policy-card hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-8 transition-colors">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold mb-2">PRIVACY POLICY</span>
+        <h1 class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">隐私政策</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">生效日期：2026年11月21日 · 数据控制方：SINYWORK LAB（sinyworklab@gmail.com）</p>
+      </div>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 sm:p-5">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-emerald-300">1. 工作数据 100% 本地存储原则（绝不上传外部服务器）</h2>
+        <p>SINYWORK LAB 旗下的桌面端软件（MEMTODO、FINDRUN）<strong>绝不会将</strong>您编写的便签内容、待办事项、关联的文件/文件夹路径或本地索引列表上传或收集至任何外部云服务器。所有工作数据仅安全保存在您本人的 PC/Mac 本地存储空间（<code class="bg-white/80 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-xs">storage.json</code>）中。</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">2. 为发放授权而收集的最少信息及用途</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>收集项目：</strong>购买者电子邮箱地址、订单号（Order ID）、16 位设备识别码（HWID）及客户咨询记录。</li>
+          <li><strong>使用目的：</strong>生成并发送 MEMTODO PRO 终身授权密钥、核验设备损坏或更换时的例外重发资格，以及提供售后技术支持。</li>
+          <li><strong>保存期限：</strong>仅在终身授权服务及核验所需期间内安全保存；如用户申请删除，我们将在核实后及时销毁（法律法规另有保存期限规定的除外）。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">3. 第三方支付处理说明</h2>
+        <p>在线信用卡及 Apple Pay 付款均由官方备案商户（Merchant of Record）<strong>Polar (polar.sh)</strong> 进行加密安全处理。SINYWORK LAB 不会直接收集或存储您的信用卡号或银行账户密码等敏感财务信息。</p>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">4. 用户权利与联系方式</h2>
+        <p>您可随时联系我们查询、更正或申请删除您的授权登记信息。如有任何隐私相关疑问，请发送邮件至：</p>
+        <p class="font-bold text-slate-900 dark:text-white">• 官方邮箱：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 underline">sinyworklab@gmail.com</a></p>
+      </section>
+    </div>
   </main>
 
   <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2 transition-colors">
-    <div class="flex flex-wrap justify-center gap-5 font-semibold">
+    <div class="flex flex-wrap justify-center gap-5 font-semibold px-4">
       <a href="index.html" class="hover:text-slate-900 dark:hover:text-white">MEMTODO</a>
       <a href="findrun.html" class="hover:text-slate-900 dark:hover:text-white">FINDRUN</a>
-      <a href="guide.html" class="hover:text-slate-900 dark:hover:text-white">사용 설명서</a>
-      <a href="terms.html" class="hover:text-slate-900 dark:hover:text-white">이용약관 · 환불정책</a>
-      <a href="privacy.html" class="text-slate-900 dark:text-white font-extrabold">개인정보 처리방침</a>
+      <a id="footerGuideLink" href="guide.html" class="hover:text-slate-900 dark:hover:text-white">사용 설명서</a>
+      <a id="footerTermsLink" href="terms.html" class="hover:text-slate-900 dark:hover:text-white">이용약관 · 환불정책</a>
+      <a id="footerPrivacyLink" href="privacy.html" class="text-slate-900 dark:text-white font-extrabold">개인정보 처리방침</a>
       <a href="mailto:sinyworklab@gmail.com" class="hover:text-slate-900 dark:hover:text-white">sinyworklab@gmail.com</a>
     </div>
     <div>© 2026 SINYWORK LAB. All rights reserved.</div>
@@ -143,20 +239,74 @@
     lucide.createIcons();
     const privacyLang = document.getElementById('privacyLang');
     const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const backHomeLink = document.getElementById('backHomeLink');
+    const footerGuideLink = document.getElementById('footerGuideLink');
+    const footerTermsLink = document.getElementById('footerTermsLink');
+    const footerPrivacyLink = document.getElementById('footerPrivacyLink');
+
+    const uiMeta = {
+      'ko': {
+        pageTitle: 'SINYWORK LAB — 개인정보 처리방침 (Privacy Policy)',
+        backHome: '← 홈으로',
+        guide: '사용 설명서',
+        terms: '이용약관 · 환불정책',
+        privacy: '개인정보 처리방침',
+        light: '라이트모드',
+        dark: '다크모드'
+      },
+      'en': {
+        pageTitle: 'SINYWORK LAB — Privacy Policy',
+        backHome: '← Home',
+        guide: 'User Guide',
+        terms: 'Terms & Refund Policy',
+        privacy: 'Privacy Policy',
+        light: 'Light Mode',
+        dark: 'Dark Mode'
+      },
+      'ja': {
+        pageTitle: 'SINYWORK LAB — プライバシーポリシー',
+        backHome: '← ホームへ',
+        guide: '取扱説明書',
+        terms: '利用規約・返金ポリシー',
+        privacy: 'プライバシーポリシー',
+        light: 'ライトモード',
+        dark: 'ダークモード'
+      },
+      'zh-CN': {
+        pageTitle: 'SINYWORK LAB — 隐私政策',
+        backHome: '← 返回首页',
+        guide: '使用说明书',
+        terms: '使用条款与退款政策',
+        privacy: '隐私政策',
+        light: '浅色模式',
+        dark: '深色模式'
+      }
+    };
 
     function updateThemeBtnLabel(lang, isDark) {
       const span = themeToggleBtn.querySelector('span');
       if (!span) return;
-      span.textContent = lang === 'en'
-        ? (isDark ? 'Light Mode' : 'Dark Mode')
-        : (isDark ? '라이트모드' : '다크모드');
+      const m = uiMeta[lang] || uiMeta['ko'];
+      span.textContent = isDark ? m.light : m.dark;
     }
 
     function switchPrivacyLang(lang) {
-      document.getElementById('privacy-ko').classList.toggle('hidden', lang === 'en');
-      document.getElementById('privacy-en').classList.toggle('hidden', lang !== 'en');
-      localStorage.setItem('sinywork_site_lang', lang);
-      updateThemeBtnLabel(lang, document.documentElement.classList.contains('dark'));
+      const validLang = uiMeta[lang] ? lang : 'ko';
+      document.documentElement.lang = validLang;
+      const m = uiMeta[validLang];
+      document.title = m.pageTitle;
+      backHomeLink.textContent = m.backHome;
+      footerGuideLink.textContent = m.guide;
+      footerTermsLink.textContent = m.terms;
+      footerPrivacyLink.textContent = m.privacy;
+
+      ['ko', 'en', 'ja', 'zh-CN'].forEach(code => {
+        const el = document.getElementById('privacy-' + code);
+        if (el) el.classList.toggle('hidden', code !== validLang);
+      });
+
+      localStorage.setItem('sinywork_site_lang', validLang);
+      updateThemeBtnLabel(validLang, document.documentElement.classList.contains('dark'));
     }
 
     function setTheme(isDark) {
@@ -165,7 +315,8 @@
       updateThemeBtnLabel(privacyLang.value, isDark);
     }
 
-    const savedLang = localStorage.getItem('sinywork_site_lang') === 'en' ? 'en' : 'ko';
+    const rawSavedLang = localStorage.getItem('sinywork_site_lang') || 'ko';
+    const savedLang = uiMeta[rawSavedLang] ? rawSavedLang : 'ko';
     const savedTheme = localStorage.getItem('sinywork_site_theme') !== 'light';
     privacyLang.value = savedLang;
     switchPrivacyLang(savedLang);

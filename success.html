@@ -16,8 +16,13 @@
       font-family: 'Noto Sans KR', 'Inter', sans-serif;
       color: #0F172A;
       background-color: #FAFAFA;
+      overflow-x: hidden;
       word-break: keep-all;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html[lang="ja"] body, html[lang="zh-CN"] body {
+      word-break: normal;
+      overflow-wrap: anywhere;
     }
     html.dark body { color: #F8FAFC; background-color: #020617; }
   </style>
@@ -32,7 +37,7 @@
         </div>
         <span class="font-black text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">SINYWORK LAB</span>
       </a>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <button
           id="themeToggleBtn"
           type="button"
@@ -41,9 +46,20 @@
         >
           <i data-lucide="moon" class="w-3.5 h-3.5 text-indigo-600 dark:hidden"></i>
           <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400 hidden dark:inline-block"></i>
-          <span class="hidden sm:inline">라이트모드</span>
+          <span class="hidden sm:inline" data-i18n="themeToggle">라이트모드</span>
         </button>
-        <a href="index.html" class="text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">홈으로 돌아가기</a>
+
+        <div class="relative inline-flex items-center">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 absolute left-2.5 pointer-events-none"></i>
+          <select id="langSelector" aria-label="Language Selector" class="pl-7 pr-6 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none cursor-pointer">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh-CN">简体中文</option>
+          </select>
+        </div>
+
+        <a href="index.html" class="text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap ml-1" data-i18n="backHome">홈으로 돌아가기</a>
       </div>
     </div>
   </header>
@@ -55,15 +71,15 @@
           <i data-lucide="check-circle-2" class="w-8 h-8"></i>
         </div>
         <span class="inline-block px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-extrabold">PAYMENT COMPLETED</span>
-        <h1 class="text-2xl font-black text-slate-900 dark:text-white">MEMTODO PRO 결제가 완료되었습니다!</h1>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <h1 class="text-2xl font-black text-slate-900 dark:text-white" data-i18n="title">MEMTODO PRO 결제가 완료되었습니다!</h1>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="descHtml">
           아래에 <strong>결제 이메일(또는 주문번호)</strong>과 MEMTODO 앱 상단 왕관(👑) 아이콘에 표시된 <strong>16자리 기기 코드(HWID)</strong>를 입력해 보내주시면, 확인 후 <strong>영업일 기준 24시간 이내(통상 1~3시간 내)</strong> 영구 라이선스 키를 발송해 드립니다.
         </p>
       </div>
 
       <div class="space-y-3 bg-slate-50 dark:bg-slate-800/70 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700">
         <div>
-          <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">1. 결제 이메일 또는 주문번호 (Order ID)</label>
+          <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" data-i18n="labelOrder">1. 결제 이메일 또는 주문번호 (Order ID)</label>
           <input
             id="successOrderInput"
             type="text"
@@ -73,7 +89,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">2. MEMTODO 16자리 기기 고유 코드 (HWID)</label>
+          <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" data-i18n="labelHwid">2. MEMTODO 16자리 기기 고유 코드 (HWID)</label>
           <input
             id="successHwidInput"
             type="text"
@@ -90,33 +106,34 @@
           href="mailto:sinyworklab@gmail.com?subject=MEMTODO%20PRO%20License%20Key%20Request"
           class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-700 shadow-md transition-colors"
         >
-          <i data-lucide="mail" class="w-4 h-4"></i> 이메일로 라이선스 키 즉시 신청하기
+          <i data-lucide="mail" class="w-4 h-4"></i> <span data-i18n="mailBtn">이메일로 라이선스 키 즉시 신청하기</span>
         </a>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div id="actionButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button
             id="successCopyBtn"
             type="button"
             class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-extrabold text-slate-800 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer"
           >
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> 신청 양식 복사하기
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">신청 양식 복사하기</span>
           </button>
           <a
+            id="successKakaoBtn"
             href="http://pf.kakao.com/_ZVHvX"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-extrabold text-[#191919] bg-[#FEE500] hover:bg-[#f5dc00] transition-colors"
           >
-            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> 카카오톡 채널로 보내기
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> <span data-i18n="kakaoBtn">카카오톡 채널로 보내기</span>
           </a>
         </div>
 
-        <p id="successCopyToast" class="hidden text-center text-xs font-bold text-emerald-600 dark:text-emerald-400 pt-1">
-          ✓ 신청 양식이 복사되었습니다! 이메일 또는 카카오톡 채널에 붙여넣어 전송해 주세요.
+        <p id="successCopyToast" class="hidden text-center text-xs font-bold text-emerald-600 dark:text-emerald-400 pt-1" data-i18n="copyToast">
+          ✓ 신청 양식이 복사되었습니다! 이메일(sinyworklab@gmail.com)에 붙여넣어 전송해 주세요.
         </p>
       </div>
 
-      <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-1 leading-relaxed">
+      <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-1 leading-relaxed" data-i18n-html="footerNoteHtml">
         <p>• 라이선스는 최초 등록한 <strong>1대의 PC/Mac(HWID 1개)</strong>에 영구 귀속됩니다.</p>
         <p>• 문의처: <a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a> · <a href="terms.html" class="underline">이용약관 및 환불·재발급 정책</a></p>
       </div>
@@ -124,7 +141,7 @@
   </main>
 
   <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-400 transition-colors">
-    © 2026 SINYWORK LAB · <a href="terms.html" class="hover:text-slate-700 dark:hover:text-white">이용약관</a> · <a href="privacy.html" class="hover:text-slate-700 dark:hover:text-white">개인정보 처리방침</a>
+    © 2026 SINYWORK LAB · <a href="terms.html" class="hover:text-slate-700 dark:hover:text-white" data-i18n="footerTerms">이용약관</a> · <a href="privacy.html" class="hover:text-slate-700 dark:hover:text-white" data-i18n="footerPrivacy">개인정보 처리방침</a>
   </footer>
 
   <script>
@@ -133,16 +150,137 @@
     const hwidIn = document.getElementById('successHwidInput');
     const mailBtn = document.getElementById('successMailBtn');
     const copyBtn = document.getElementById('successCopyBtn');
+    const kakaoBtn = document.getElementById('successKakaoBtn');
+    const actionButtonsGrid = document.getElementById('actionButtonsGrid');
     const copyToast = document.getElementById('successCopyToast');
     const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const langSelector = document.getElementById('langSelector');
+
+    const i18nSuccess = {
+      'ko': {
+        pageTitle: 'SINYWORK LAB — MEMTODO PRO 결제 완료 및 라이선스 키 신청',
+        backHome: '홈으로 돌아가기',
+        themeLight: '라이트모드',
+        themeDark: '다크모드',
+        title: 'MEMTODO PRO 결제가 완료되었습니다!',
+        descHtml: '아래에 <strong>결제 이메일(또는 주문번호)</strong>과 MEMTODO 앱 상단 왕관(👑) 아이콘에 표시된 <strong>16자리 기기 코드(HWID)</strong>를 입력해 보내주시면, 확인 후 <strong>영업일 기준 24시간 이내(통상 1~3시간 내)</strong> 영구 라이선스 키를 발송해 드립니다.',
+        labelOrder: '1. 결제 이메일 또는 주문번호 (Order ID)',
+        phOrder: '예: buyer@email.com 또는 Polar 주문번호',
+        labelHwid: '2. MEMTODO 16자리 기기 고유 코드 (HWID)',
+        phHwid: '예: B1F4-98A2-CC01-33E9',
+        mailBtn: '이메일로 라이선스 키 즉시 신청하기',
+        copyBtn: '신청 양식 복사하기',
+        kakaoBtn: '카카오톡 채널로 보내기',
+        copyToast: '✓ 신청 양식이 복사되었습니다! 이메일 또는 카카오톡 채널에 붙여넣어 전송해 주세요.',
+        footerNoteHtml: '<p>• 라이선스는 최초 등록한 <strong>1대의 PC/Mac(HWID 1개)</strong>에 영구 귀속됩니다.</p><p>• 문의처: <a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a> · <a href="terms.html" class="underline">이용약관 및 환불·재발급 정책</a></p>',
+        footerTerms: '이용약관',
+        footerPrivacy: '개인정보 처리방침'
+      },
+      'en': {
+        pageTitle: 'SINYWORK LAB — MEMTODO PRO Payment Complete & License Request',
+        backHome: 'Back to Home',
+        themeLight: 'Light Mode',
+        themeDark: 'Dark Mode',
+        title: 'Your MEMTODO PRO Payment is Complete!',
+        descHtml: 'Enter your <strong>checkout email (or Order ID)</strong> and the <strong>16-character Hardware ID (HWID)</strong> shown under the Crown (👑) icon in MEMTODO below. We will send your perpetual license key within <strong>24 business hours (usually 1–3 hours)</strong>.',
+        labelOrder: '1. Checkout Email or Order ID',
+        phOrder: 'e.g., buyer@email.com or Polar Order ID',
+        labelHwid: '2. MEMTODO 16-Character Hardware ID (HWID)',
+        phHwid: 'e.g., B1F4-98A2-CC01-33E9',
+        mailBtn: 'Request License Key via Email',
+        copyBtn: 'Copy Request Form',
+        kakaoBtn: 'Send via KakaoTalk',
+        copyToast: '✓ Request form copied! Please paste and send it to sinyworklab@gmail.com.',
+        footerNoteHtml: '<p>• Each license is permanently bound to <strong>1 PC/Mac (1 HWID)</strong>.</p><p>• Support: <a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a> · <a href="terms.html" class="underline">Terms &amp; Refund Policy</a></p>',
+        footerTerms: 'Terms of Service',
+        footerPrivacy: 'Privacy Policy'
+      },
+      'ja': {
+        pageTitle: 'SINYWORK LAB — MEMTODO PRO お支払い完了・ライセンス発行申請',
+        backHome: 'ホームへ戻る',
+        themeLight: 'ライトモード',
+        themeDark: 'ダークモード',
+        title: 'MEMTODO PRO のお支払いが完了しました！',
+        descHtml: '以下に<strong>決済メールアドレス（または注文番号）</strong>と MEMTODO 上部の王冠(👑)アイコンに表示される<strong>16桁のデバイスコード（HWID）</strong>を入力してお送りください。確認後、<strong>営業日24時間以内（通常1〜3時間以内）</strong>に永久ライセンスキーをお送りします。',
+        labelOrder: '1. 決済メールアドレスまたは注文番号 (Order ID)',
+        phOrder: '例: buyer@email.com または Polar 注文番号',
+        labelHwid: '2. MEMTODO 16桁のデバイスコード (HWID)',
+        phHwid: '例: B1F4-98A2-CC01-33E9',
+        mailBtn: 'メールでライセンスキーを申請する',
+        copyBtn: '申請フォームをコピーする',
+        kakaoBtn: 'カカオトークで送る',
+        copyToast: '✓ 申請フォームをコピーしました！sinyworklab@gmail.com 宛てに貼り付けて送信してください。',
+        footerNoteHtml: '<p>• ライセンスは初回登録した <strong>1台のPC/Mac（1 HWID）</strong> に永久帰属します。</p><p>• お問い合わせ：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a> · <a href="terms.html" class="underline">利用規約・返金ポリシー</a></p>',
+        footerTerms: '利用規約',
+        footerPrivacy: 'プライバシーポリシー'
+      },
+      'zh-CN': {
+        pageTitle: 'SINYWORK LAB — MEMTODO PRO 付款完成与授权密钥申请',
+        backHome: '返回首页',
+        themeLight: '浅色模式',
+        themeDark: '深色模式',
+        title: 'MEMTODO PRO 付款已完成！',
+        descHtml: '请在下方输入您的<strong>付款邮箱（或订单号）</strong>以及 MEMTODO 顶部皇冠(👑)图标中显示的<strong>16 位设备码（HWID）</strong>并发送给我们。核实后将在 <strong>24 个工作小时内（通常 1~3 小时）</strong>发送永久激活密钥。',
+        labelOrder: '1. 付款邮箱或订单号 (Order ID)',
+        phOrder: '例如: buyer@email.com 或 Polar 订单号',
+        labelHwid: '2. MEMTODO 16 位设备识别码 (HWID)',
+        phHwid: '例如: B1F4-98A2-CC01-33E9',
+        mailBtn: '立即通过邮件申请授权密钥',
+        copyBtn: '复制申请模板',
+        kakaoBtn: '通过 KakaoTalk 发送',
+        copyToast: '✓ 申请模板已复制！请粘贴并发送至 sinyworklab@gmail.com。',
+        footerNoteHtml: '<p>• 授权密钥永久绑定首次登记的 <strong>1 台 PC/Mac（1 个 HWID）</strong>。</p><p>• 联系邮箱：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a> · <a href="terms.html" class="underline">使用条款与退款政策</a></p>',
+        footerTerms: '使用条款',
+        footerPrivacy: '隐私政策'
+      }
+    };
+
+    function updateThemeBtnLabel(lang, isDark) {
+      const span = themeToggleBtn.querySelector('span');
+      if (!span) return;
+      const d = i18nSuccess[lang] || i18nSuccess['ko'];
+      span.textContent = isDark ? d.themeLight : d.themeDark;
+    }
+
+    function applySuccessLang(lang) {
+      const valid = i18nSuccess[lang] ? lang : 'ko';
+      const d = i18nSuccess[valid];
+      document.documentElement.lang = valid;
+      document.title = d.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (d[key]) el.textContent = d[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (d[key]) el.innerHTML = d[key];
+      });
+      orderIn.placeholder = d.phOrder;
+      hwidIn.placeholder = d.phHwid;
+
+      const isKo = valid === 'ko';
+      kakaoBtn.classList.toggle('hidden', !isKo);
+      actionButtonsGrid.classList.toggle('sm:grid-cols-2', isKo);
+      actionButtonsGrid.classList.toggle('sm:grid-cols-1', !isKo);
+
+      localStorage.setItem('sinywork_site_lang', valid);
+      updateThemeBtnLabel(valid, document.documentElement.classList.contains('dark'));
+      syncMailHref();
+    }
 
     function setTheme(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
       localStorage.setItem('sinywork_site_theme', isDark ? 'dark' : 'light');
-      const span = themeToggleBtn.querySelector('span');
-      if (span) span.textContent = isDark ? '라이트모드' : '다크모드';
+      updateThemeBtnLabel(langSelector.value, isDark);
     }
+
+    const rawLang = localStorage.getItem('sinywork_site_lang') || 'ko';
+    const initLang = i18nSuccess[rawLang] ? rawLang : 'ko';
+    langSelector.value = initLang;
     setTheme(localStorage.getItem('sinywork_site_theme') !== 'light');
+    applySuccessLang(initLang);
+
+    langSelector.addEventListener('change', (e) => applySuccessLang(e.target.value));
     themeToggleBtn.addEventListener('click', () => {
       setTheme(!document.documentElement.classList.contains('dark'));
     });
@@ -154,9 +292,16 @@
     }
 
     function getFormBody() {
-      const o = (orderIn.value || '').trim() || '(결제 이메일 또는 주문번호 입력)';
+      const isKo = langSelector.value === 'ko';
+      const o = (orderIn.value || '').trim() || (isKo ? '(결제 이메일 또는 주문번호 입력)' : '(Checkout Email or Order ID)');
       const h = (hwidIn.value || '').trim().toUpperCase() || '(XXXX-XXXX-XXXX-XXXX)';
-      return `[MEMTODO PRO 라이선스 키 발급 신청]\n- 주문번호 / 결제 이메일: ${o}\n- 기기 고유 코드 (HWID): ${h}`;
+      return isKo
+        ? `[MEMTODO PRO 라이선스 키 발급 신청]
+- 주문번호 / 결제 이메일: ${o}
+- 기기 고유 코드 (HWID): ${h}`
+        : `[MEMTODO PRO License Key Request]
+- Order ID / Checkout Email: ${o}
+- Hardware ID (HWID): ${h}`;
     }
 
     function syncMailHref() {

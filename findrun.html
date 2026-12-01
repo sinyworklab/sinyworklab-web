@@ -117,12 +117,12 @@
             <span data-i18n="heroBadge">SINYWORK LAB FREEWARE · 개인·기업 100% 무료</span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl lg:text-[38px] font-black tracking-tight text-slate-900 dark:text-white leading-[1.4] sm:leading-[1.45] mt-3 mb-4 break-words" data-i18n="heroTitle">
-            파일도, 폴더도, 앱도 0.1초 만에 즉시 실행 — FINDRUN
+          <h1 class="text-2xl sm:text-4xl lg:text-[38px] font-black tracking-tight text-slate-900 dark:text-white leading-[1.4] sm:leading-[1.45] mt-3 mb-4 break-words" data-i18n-html="heroTitleHtml">
+            파일도, 폴더도, 앱도 0.1초 만에<br />즉시 실행 — FINDRUN
           </h1>
 
           <p class="text-slate-600 dark:text-slate-300 text-base sm:text-[17px] leading-[1.75] font-medium" data-i18n-html="heroDesc">
-            깊숙한 폴더 트리를 마우스로 클릭하며 헤매지 마세요.<br/>단축키(<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">Alt+Space</kbd>)를 누르고 초성이나 파일명 일부만 입력하면 0.1초 만에 검색되고, 파일은 즉시 실행·폴더는 별도의 Windows 탐색기 창으로 바로 열립니다.
+            깊숙한 폴더 트리를 마우스로 클릭하며 헤매지 마세요.<br/>초성이나 파일명 일부만 입력하면 0.1초 만에 검색되고, 파일은 즉시 실행·폴더는 별도의 Windows 탐색기 창으로 바로 열립니다.
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
@@ -216,12 +216,69 @@
     </div>
   </section>
 
+  <!-- 핵심 기능 움직이는 GIF 데모 3종 -->
+  <section id="live-demos" class="py-20 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">ACTION DEMOS · GIF</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2" data-i18n="demoSectionTitle">백 마디 설명보다 빠른 핵심 동작 미리보기</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-[1.7]" data-i18n-html="demoSectionDesc">
+          0.1초 검색 후 파일 즉시 실행·폴더 새 탐색기 열기, 상단 즐겨찾기 바 고정,<br class="hidden sm:inline" /> 우측 하이브리드 미리보기 패널까지 실제 동작 흐름을 확인해 보세요.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-soft flex flex-col justify-start">
+          <div class="space-y-1.5 md:min-h-[118px] mb-4">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i> <span data-i18n="demo1Badge">DEMO 01 · 검색 후 파일·폴더 즉시 실행</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white" data-i18n="demo1Title">초성·파일명 입력 후 Enter로 바로 열기</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="demo1Desc">검색창에 초성이나 키워드를 입력해 0.1초 만에 찾고, 파일은 기본 앱으로 즉시 실행·폴더는 별도의 Windows 탐색기 창으로 바로 엽니다.</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+            <img id="demoGif1" data-gif-base="findrun-demo-search-open" src="findrun-demo-search-open-ko.gif" alt="검색 후 파일 및 폴더 즉시 실행 데모" class="w-full h-auto block object-cover" onerror="handleDemoGifError(this)" />
+            <div class="demo-gif-fallback hidden py-14 px-4 text-center text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">GIF 저장 파일명:<br /><b class="demo-gif-expected-name text-slate-800 dark:text-slate-200 font-mono">findrun-demo-search-open-ko.gif</b></div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-soft flex flex-col justify-start">
+          <div class="space-y-1.5 md:min-h-[118px] mb-4">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
+              <i data-lucide="star" class="w-3.5 h-3.5"></i> <span data-i18n="demo2Badge">DEMO 02 · 상단 폴더·앱 즐겨찾기 바</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white" data-i18n="demo2Title">자주 쓰는 폴더와 앱을 상단에 핀 고정</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="demo2Desc">자주 여는 작업 폴더와 프로그램 아이콘을 상단 즐겨찾기 바에 끌어다 고정하고, 이름 변경·순서 조정을 거쳐 클릭 한 번으로 바로 실행합니다.</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+            <img id="demoGif2" data-gif-base="findrun-demo-favorites" src="findrun-demo-favorites-ko.gif" alt="상단 폴더 및 앱 즐겨찾기 바 데모" class="w-full h-auto block object-cover" onerror="handleDemoGifError(this)" />
+            <div class="demo-gif-fallback hidden py-14 px-4 text-center text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">GIF 저장 파일명:<br /><b class="demo-gif-expected-name text-slate-800 dark:text-slate-200 font-mono">findrun-demo-favorites-ko.gif</b></div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-soft flex flex-col justify-start">
+          <div class="space-y-1.5 md:min-h-[118px] mb-4">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i> <span data-i18n="demo3Badge">DEMO 03 · 우측 하이브리드 미리보기 패널</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white" data-i18n="demo3Title">파일을 열지 않고 우측에서 문서·PPT 즉시 확인</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="demo3Desc">우측 미리보기(👁️) 패널로 PDF·Office·PPT·이미지·코드를 끊김 없이 확인하고, 화면 우측 끝에 붙여 두어도 좌측으로 자연스럽게 확장됩니다.</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+            <img id="demoGif3" data-gif-base="findrun-demo-preview" src="findrun-demo-preview-ko.gif" alt="우측 미리보기 패널 데모" class="w-full h-auto block object-cover" onerror="handleDemoGifError(this)" />
+            <div class="demo-gif-fallback hidden py-14 px-4 text-center text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">GIF 저장 파일명:<br /><b class="demo-gif-expected-name text-slate-800 dark:text-slate-200 font-mono">findrun-demo-preview-ko.gif</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 2. Windows 탐색기 vs Everything vs FINDRUN 비교표 섹션 -->
   <section id="comparison" class="py-20 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-4xl mx-auto mb-12">
         <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400" data-i18n="compEyebrow">WHY CHOOSE FINDRUN</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2" data-i18n="compTitle">Windows 탐색기 · Everything · FINDRUN 한눈에 비교</h2>
+        <h2 class="text-2xl sm:text-3xl lg:whitespace-nowrap font-black text-slate-900 dark:text-white mt-2" data-i18n="compTitle">Windows 탐색기 · Everything · FINDRUN 한눈에 비교</h2>
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed" data-i18n="compDesc">
           파일 검색 속도는 기본, 한국어 초성 검색부터 문서 미리보기·즐겨찾기·묶음 드래그·계산기·명령어 실행까지 실무에 필요한 런처 기능을 하나로 담았습니다.
         </p>
@@ -312,9 +369,9 @@
   <!-- 3. 핵심 기능 6가지 카드 섹션 -->
   <section class="py-20 bg-white dark:bg-slate-950 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="text-center max-w-4xl mx-auto mb-14">
         <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400" data-i18n="featEyebrow">SPEED &amp; SIMPLICITY</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2" data-i18n="featMainTitle">마우스 손을 떼는 순간 업무가 빨라집니다.</h2>
+        <h2 class="text-2xl sm:text-3xl lg:whitespace-nowrap font-black text-slate-900 dark:text-white mt-2" data-i18n="featMainTitle">마우스 손을 떼는 순간 업무가 빨라집니다.</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -486,8 +543,8 @@
         pageTitle: 'FINDRUN — 0.1초 초고속 파일·프로그램 실행 런처 | SINYWORK LAB',
         navGuide: '사용 설명서', navPricing: 'MEMTODO 요금제', navThemeToggle: '라이트모드',
         heroBadge: 'SINYWORK LAB FREEWARE · 개인·기업 100% 무료',
-        heroTitle: '파일도, 폴더도, 앱도 0.1초 만에 즉시 실행 — FINDRUN',
-        heroDesc: '깊숙한 폴더 트리를 마우스로 클릭하며 헤매지 마세요.<br/>단축키(<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">Alt+Space</kbd>)를 누르고 초성이나 파일명 일부만 입력하면 0.1초 만에 검색되고, 파일은 즉시 실행·폴더는 별도의 Windows 탐색기 창으로 바로 열립니다.',
+        heroTitleHtml: '파일도, 폴더도, 앱도 0.1초 만에<br />즉시 실행 — FINDRUN',
+        heroDesc: '깊숙한 폴더 트리를 마우스로 클릭하며 헤매지 마세요.<br/>초성이나 파일명 일부만 입력하면 0.1초 만에 검색되고, 파일은 즉시 실행·폴더는 별도의 Windows 탐색기 창으로 바로 열립니다.',
         heroCtaDownload: 'Windows용 무료 다운로드 (V1.0.1)', heroCtaGuide: 'FINDRUN 사용 가이드',
         updateTitle: '최신 엔진 & 편의 기능 업데이트 요약',
         update1: '• 고속 스캔(os.scandir)·가상 리스트·부분 재스캔 및 초기 실행/설정(⚙) 속도 최적화',
@@ -503,6 +560,17 @@
         mockHintLeft: 'Enter 파일 실행 · 폴더는 새 탐색기 창 열기', mockHintRight: '📖 검색 문법 가이드 내장',
         demoPerkText: '실제 앱: 7종 정렬·탐색기식 미리보기·묶음 드래그 모두 무료',
         demoDonateLink: '☕ 편하게 쓰셨다면 커피 한 잔 후원',
+        demoSectionTitle: '백 마디 설명보다 빠른 핵심 동작 미리보기',
+        demoSectionDesc: '0.1초 검색 후 파일 즉시 실행·폴더 새 탐색기 열기, 상단 즐겨찾기 바 고정,<br class="hidden sm:inline" /> 우측 하이브리드 미리보기 패널까지 실제 동작 흐름을 확인해 보세요.',
+        demo1Badge: 'DEMO 01 · 검색 후 파일·폴더 즉시 실행',
+        demo1Title: '초성·파일명 입력 후 Enter로 바로 열기',
+        demo1Desc: '검색창에 초성이나 키워드를 입력해 0.1초 만에 찾고, 파일은 기본 앱으로 즉시 실행·폴더는 별도의 Windows 탐색기 창으로 바로 엽니다.',
+        demo2Badge: 'DEMO 02 · 상단 폴더·앱 즐겨찾기 바',
+        demo2Title: '자주 쓰는 폴더와 앱을 상단에 핀 고정',
+        demo2Desc: '자주 여는 작업 폴더와 프로그램 아이콘을 상단 즐겨찾기 바에 끌어다 고정하고, 이름 변경·순서 조정을 거쳐 클릭 한 번으로 바로 실행합니다.',
+        demo3Badge: 'DEMO 03 · 우측 하이브리드 미리보기 패널',
+        demo3Title: '파일을 열지 않고 우측에서 문서·PPT 즉시 확인',
+        demo3Desc: '우측 미리보기(👁️) 패널로 PDF·Office·PPT·이미지·코드를 끊김 없이 확인하고, 화면 우측 끝에 붙여 두어도 좌측으로 자연스럽게 확장됩니다.',
         compEyebrow: 'WHY CHOOSE FINDRUN',
         compTitle: 'Windows 탐색기 · Everything · FINDRUN 한눈에 비교',
         compDesc: '파일 검색 속도는 기본, 한국어 초성 검색부터 문서 미리보기·즐겨찾기·묶음 드래그·계산기·명령어 실행까지 실무에 필요한 런처 기능을 하나로 담았습니다.',
@@ -549,8 +617,8 @@
         pageTitle: 'FINDRUN — 0.1s Ultra-Fast File & App Launcher | SINYWORK LAB',
         navGuide: 'User Guide', navPricing: 'MEMTODO Pricing', navThemeToggle: 'Light Mode',
         heroBadge: 'SINYWORK LAB FREEWARE · 100% Free for Personal & Commercial Use',
-        heroTitle: 'Launch Files, Folders & Apps in 0.1s — FINDRUN',
-        heroDesc: 'Stop digging through nested folders with your mouse.<br/>Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">Alt+Space</kbd>, type part of a filename or Korean initials, and launch files immediately or open folders in a dedicated Windows Explorer window.',
+        heroTitleHtml: 'Launch Files, Folders &amp; Apps in 0.1s<br />— FINDRUN',
+        heroDesc: 'Stop digging through nested folders with your mouse.<br/>Just type part of a filename or initials to find items in 0.1s — launch files immediately or open folders in a dedicated Windows Explorer window.',
         heroCtaDownload: 'Free Download for Windows (V1.0.1)', heroCtaGuide: 'FINDRUN User Guide',
         updateTitle: 'Latest Engine & Productivity Highlights',
         update1: '• Fast os.scandir indexing, virtual list view, partial folder re-scan & faster startup/Settings response',
@@ -566,6 +634,17 @@
         mockHintLeft: 'Enter launches file · Folders open in Windows Explorer', mockHintRight: '📖 Built-in Syntax Guide',
         demoPerkText: 'Full app: 7 sort modes, Explorer preview & batch drag all free',
         demoDonateLink: '☕ Enjoying it? Buy a coffee',
+        demoSectionTitle: 'Core Action Previews in Seconds',
+        demoSectionDesc: 'See how FINDRUN searches in 0.1s to launch files or open Explorer windows,<br class="hidden sm:inline" /> pins top favorites, and previews documents on the right.',
+        demo1Badge: 'DEMO 01 · Search & Instant Launch',
+        demo1Title: 'Type Keywords or Initials & Open with Enter',
+        demo1Desc: 'Find items in 0.1s — press Enter to launch files in their default app or open folders in a separate Windows Explorer window.',
+        demo2Badge: 'DEMO 02 · Top Folder & App Favorites Bar',
+        demo2Title: 'Pin Frequent Folders & Apps to the Top Bar',
+        demo2Desc: 'Drag frequently used folders and app icons onto the top favorites bar, rename or reorder them, and launch in one click.',
+        demo3Badge: 'DEMO 03 · Right-Side Hybrid Preview Pane',
+        demo3Title: 'Inspect PDFs, PPTs & Images Without Opening Apps',
+        demo3Desc: 'Preview PDF, Office, PPT, image, and code files smoothly on the right panel — expanding leftward cleanly even when docked to the right edge.',
         compEyebrow: 'WHY CHOOSE FINDRUN',
         compTitle: 'Windows Explorer vs. Everything vs. FINDRUN',
         compDesc: 'Instant search speed meets Korean consonant matching, hybrid document previews, favorites, batch drag-out, calculator, and command launching in one lightweight tool.',
@@ -612,8 +691,8 @@
         pageTitle: 'FINDRUN — 0.1秒超高速ファイル・アプリランチャー | SINYWORK LAB',
         navGuide: '取扱説明書', navPricing: 'MEMTODO 料金', navThemeToggle: 'ライトモード',
         heroBadge: 'SINYWORK LAB FREEWARE · 個人・法人 100% 無料',
-        heroTitle: 'ファイルもフォルダも0.1秒で即起動 — FINDRUN',
-        heroDesc: '深いフォルダ階層をマウスで探す手間は不要。<br/><kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">Alt+Space</kbd> を押してファイル名の一部や子音を入力するだけで0.1秒で検索し、ファイルは即起動・フォルダは別のエクスプローラーウィンドウで開きます。',
+        heroTitleHtml: 'ファイルもフォルダも0.1秒で<br />即起動 — FINDRUN',
+        heroDesc: '深いフォルダ階層をマウスで探す手間は不要。<br/>ファイル名の一部や子音を入力するだけで0.1秒で検索し、ファイルは即起動・フォルダは別のエクスプローラーウィンドウで開きます。',
         heroCtaDownload: 'Windows版 無料ダウンロード (V1.0.1)', heroCtaGuide: 'FINDRUN 使い方ガイド',
         updateTitle: '最新エンジン＆便利機能アップデート要約',
         update1: '• 高速スキャン(os.scandir)・仮想リスト・部分再スキャンと起動/設定(⚙)の高速化',
@@ -629,8 +708,19 @@
         mockHintLeft: 'Enter ファイル起動 · フォルダは別エクスプローラー起動', mockHintRight: '📖 検索構文ガイド内蔵',
         demoPerkText: '製品版：7種並び替え・プレビュー・一括ドラッグすべて無料',
         demoDonateLink: '☕ 便利ならコーヒー1杯で応援',
+        demoSectionTitle: '数秒でわかるコア機能の動きプレビュー',
+        demoSectionDesc: '0.1秒検索からの即起動・別エクスプローラー表示、上部お気に入りバー固定、<br class="hidden sm:inline" />右側のハイブリッドプレビューパネルまで実際の操作感をご覧ください。',
+        demo1Badge: 'DEMO 01 · 検索後のファイル・フォルダ即起動',
+        demo1Title: 'キーワード・子音入力からEnterで即オープン',
+        demo1Desc: '0.1秒で候補を絞り込み、ファイルは既定アプリで即起動・フォルダは別のWindowsエクスプローラーウィンドウで開きます。',
+        demo2Badge: 'DEMO 02 · 上部フォルダ・アプリお気に入りバー',
+        demo2Title: 'よく使うフォルダやアプリを上部にピン留め',
+        demo2Desc: '頻繁に開く作業フォルダやアプリアイコンを上部にドラッグ登録し、名前変更や並べ替えをしてワンクリックで起動できます。',
+        demo3Badge: 'DEMO 03 · 右側ハイブリッドプレビューパネル',
+        demo3Title: 'アプリを開かず右側で文書・PPTを即確認',
+        demo3Desc: '右プレビュー(👁️)パネルでPDF・Office・PPT・画像を快適に確認でき、画面右端に置いても左方向へ自然に広がります。',
         compEyebrow: 'WHY CHOOSE FINDRUN',
-        compTitle: 'Windows エクスプローラー · Everything · FINDRUN 比較表',
+        compTitle: 'エクスプローラー · Everything · FINDRUN 比較',
         compDesc: '検索スピードはもちろん、子音検索・ハイブリッドプレビュー・お気に入りバー・一括ドラッグ・計算機・コマンド実行まで実務に必要な機能を1つに凝縮しました。',
         compColFeature: '比較項目', compColExplorer: 'Windows エクスプローラー', compColEverything: 'Everything',
         compR1: '検索速度・応答性', compR1E: '遅い（毎回ディスクをリアルタイム走査）', compR1V: '超高速（NTFS MFT索引）', compR1F: '0.1秒即座検索（os.scandir + キャッシュ + 仮想リスト）',
@@ -675,8 +765,8 @@
         pageTitle: 'FINDRUN — 0.1秒极速文件与程序启动器 | SINYWORK LAB',
         navGuide: '使用说明书', navPricing: 'MEMTODO 价格', navThemeToggle: '浅色模式',
         heroBadge: 'SINYWORK LAB FREEWARE · 个人与企业 100% 免费',
-        heroTitle: '文件、文件夹与程序 0.1 秒极速启动 — FINDRUN',
-        heroDesc: '告别层层点击文件夹的繁琐操作。<br/>按下快捷键(<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">Alt+Space</kbd>)并输入部分文件名或首字母，0.1 秒内完成检索，文件立即启动、文件夹直接以独立 Windows 资源管理器窗口打开。',
+        heroTitleHtml: '文件、文件夹与程序 0.1 秒<br />极速启动 — FINDRUN',
+        heroDesc: '告别层层点击文件夹的繁琐操作。<br/>只需输入部分文件名或首字母，0.1 秒内完成检索，文件立即启动、文件夹直接以独立 Windows 资源管理器窗口打开。',
         heroCtaDownload: 'Windows 版免费下载 (V1.0.1)', heroCtaGuide: 'FINDRUN 使用指南',
         updateTitle: '最新引擎与实用功能更新摘要',
         update1: '• os.scandir 高速扫描、虚拟列表渲染、局部目录重扫及启动/设置(⚙)响应提速',
@@ -692,6 +782,17 @@
         mockHintLeft: 'Enter 启动文件 · 文件夹直接新开资源管理器', mockHintRight: '📖 内置搜索语法指南',
         demoPerkText: '完整版：7种排序、预览面板与批量拖拽全部免费',
         demoDonateLink: '☕ 觉得好用？请喝杯咖啡',
+        demoSectionTitle: '数秒掌握核心交互动作动态预览',
+        demoSectionDesc: '直观查看 0.1 秒搜索后直接启动文件或打开独立资源管理器、顶部收藏栏固定、<br class="hidden sm:inline" />以及右侧混合预览面板的真实体验。',
+        demo1Badge: 'DEMO 01 · 搜索后即时启动文件与文件夹',
+        demo1Title: '输入关键词或首字母后按 Enter 直接打开',
+        demo1Desc: '0.1 秒秒级检索目标项，文件直接用默认程序启动，文件夹自动以独立 Windows 资源管理器窗口打开。',
+        demo2Badge: 'DEMO 02 · 顶部文件夹与程序收藏栏',
+        demo2Title: '将常用工作目录与软件固定在顶部',
+        demo2Desc: '把高频访问的文件夹与程序图标拖入顶部收藏栏，支持重命名与拖拽排序，单击一次即可直达。',
+        demo3Badge: 'DEMO 03 · 右侧混合预览面板',
+        demo3Title: '无需打开软件，在右侧直接预览文档与 PPT',
+        demo3Desc: '通过右侧预览(👁️)面板流畅查看 PDF、Office、PPT 与图片；靠在屏幕最右侧时自动向左智能展开。',
         compEyebrow: 'WHY CHOOSE FINDRUN',
         compTitle: 'Windows 资源管理器 · Everything · FINDRUN 全面对比',
         compDesc: '不仅拥有 0.1 秒级搜索响应，更整合了首字母匹配、文档混合预览、快捷收藏栏、批量拖拽、计算器与系统命令启动等高频办公能力。',
@@ -815,9 +916,43 @@
       if (footerKakaoWrap) {
         footerKakaoWrap.classList.toggle('hidden', lang !== 'ko');
       }
+      syncDemoGifSources(lang);
       renderResults(inputEl.value);
       updateThemeToggleLabel(lang, document.documentElement.classList.contains('dark'));
       localStorage.setItem('sinywork_site_lang', lang);
+    }
+
+    function getDemoGifFilename(baseName, lang) {
+      const suffix = lang === 'ko' ? 'ko' : 'en';
+      return `${baseName}-${suffix}.gif`;
+    }
+
+    function handleDemoGifError(imgEl) {
+      const wrapper = imgEl.parentElement;
+      if (!wrapper) return;
+      const fb = wrapper.querySelector('.demo-gif-fallback');
+      const nameEl = wrapper.querySelector('.demo-gif-expected-name');
+      const currentSrc = imgEl.getAttribute('src') || '';
+      if (nameEl && currentSrc) nameEl.textContent = currentSrc;
+      imgEl.classList.add('hidden');
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    function syncDemoGifSources(lang) {
+      document.querySelectorAll('img[data-gif-base]').forEach(imgEl => {
+        const base = imgEl.getAttribute('data-gif-base');
+        if (!base) return;
+        const targetFile = getDemoGifFilename(base, lang);
+        const wrapper = imgEl.parentElement;
+        const fb = wrapper && wrapper.querySelector('.demo-gif-fallback');
+        const nameEl = wrapper && wrapper.querySelector('.demo-gif-expected-name');
+        if (nameEl) nameEl.textContent = targetFile;
+        imgEl.classList.remove('hidden');
+        if (fb) fb.classList.add('hidden');
+        if (imgEl.getAttribute('src') !== targetFile) {
+          imgEl.setAttribute('src', targetFile);
+        }
+      });
     }
 
     function setSiteTheme(isDark) {
