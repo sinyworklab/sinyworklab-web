@@ -141,14 +141,14 @@
 
           <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i> <span data-i18n="trustLocal">작업 데이터는 내 PC에 로컬 저장</span></span>
-            <span class="flex items-center gap-1.5"><i data-lucide="globe" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i> <span data-i18n="trustLang">앱 내 8개 언어 지원</span></span>
+            <span class="flex items-center gap-1.5"><i data-lucide="globe" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i> <span data-i18n="trustLang">8개 언어 UI (KO·EN·JA·ZH 등)</span></span>
             <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> <span data-i18n="trustTrial">7일 PRO 무료 체험 가능</span></span>
           </div>
         </div>
 
         <!-- 우측 인터랙티브 UI 라이브 목업 -->
         <div class="lg:col-span-7">
-          <div class="bg-slate-100/90 dark:bg-slate-900/90 p-3 sm:p-4 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-soft transition-colors">
+          <div id="mockFrameBox" class="bg-slate-100/90 dark:bg-slate-900/90 p-3 sm:p-4 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-soft transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-[11px] font-bold">
                 <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-yellow-400"></i>
@@ -294,6 +294,20 @@
                     <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 font-sans font-extrabold">MEMTODO V1.0.1 PRO</span>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <div id="mockLangBar" class="mt-3 pt-2.5 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 px-1 transition-colors">
+              <span id="mockLangLabel" class="text-[11px] font-extrabold text-slate-300" data-i18n="mockLangLabel">지원 언어 (8개국):</span>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white shadow-2xs">한국어</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700">English</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700">日本語</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700">简体中文</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700">繁體中文</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700">Español</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700">Deutsch</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700">Français</span>
               </div>
             </div>
           </div>
@@ -996,9 +1010,9 @@
         heroTitle: '메모부터 할 일, 일정과 파일까지. MEMTODO 하나로 정리하세요.',
         heroDesc: '메모와 할 일을 소제목별로 정리하고, 마감일과 진행률을 한눈에 확인하세요. 관련 파일·폴더를 바로 연결하고 월간 달력과 마감 알림까지 함께 사용할 수 있습니다. 작업 데이터는 내 컴퓨터에 저장되며 외부 서버로 전송되지 않습니다.',
         heroCtaDownloadHtml: '<span>무료로 시작하기</span><span class="text-[11px] font-semibold text-blue-100 mt-0.5">(Windows · Mac)</span>', heroCtaGuide: '기능과 사용법 살펴보기',
-        trustLocal: '작업 데이터는 내 PC에 로컬 저장', trustLang: '앱 내 8개 언어 지원', trustTrial: '7일 PRO 무료 체험 가능',
+        trustLocal: '작업 데이터는 내 PC에 로컬 저장', trustLang: '8개 언어 UI (KO·EN·JA·ZH 등)', trustTrial: '7일 PRO 무료 체험 가능',
         mockBadge: '실제 레이아웃 인터랙티브 체험 (직접 클릭해보세요!)',
-        mockLightBtn: '라이트 모드 전환', mockDarkBtn: '다크 모드 전환', mockToastBtn: '마감 알림 미리보기',
+        mockLightBtn: '라이트 모드 전환', mockDarkBtn: '다크 모드 전환', mockToastBtn: '마감 알림 미리보기', mockLangLabel: '지원 언어 (8개국):',
         mockCalTitle: '월간 일정 달력', mockCalMonth: '2026년 11월',
         dowSun: '일', dowMon: '월', dowTue: '화', dowWed: '수', dowThu: '목', dowFri: '금', dowSat: '토',
         calEv12: '디자인 리뷰', calEv19: '외주 미팅', calEv20: '패키지 검수', calEv23: '김민수 연차', calEv24: '시안 확정', calEv27: '주간 회의',
@@ -1029,7 +1043,7 @@
         feat3Title: '메모장 일체형 월간 일정 달력', feat3Desc: '메모장 좌·우측 여유 공간을 자동 감지해 달력이 하나로 결합됩니다. 단일 마감일은 물론 시작일~종료일 기간 설정과 스마트 D-Day를 지원합니다.',
         feat4Title: '자체 커스텀 마감 알림창', feat4Desc: '놓치기 쉬운 OS 기본 알림 대신 화면 우측 하단에 전용 알림 카드가 뜹니다. 정각·10분 전·사용자 지정 분 설정과 알림창 표시 시간 조절을 지원합니다.',
         feat5Title: '접기 폭 조절 · 자동 정렬 & 트레이 복구', feat5Desc: '접기/펼치기 반복 시 폭 증가 오류를 고치고 접힌 폭 조절을 지원합니다. 설정 진입 시 자동 핀 해제, 마우스 오버 펼침 기본 OFF, 창 닫힘 후 트레이 클릭으로 마지막 메모 복구를 지원합니다.',
-        feat6Title: '100% 로컬 보안 · 경로 감지 & 8개국어 UI', feat6Desc: '유효하지 않은 즐겨찾기 경로 자동 감지와 통일된 경로 오류·업데이트 안내창을 제공합니다. 모든 데이터는 내 PC(storage.json)에 로컬 저장되며 JSON 백업/복원과 8개국어 UI를 지원합니다.',
+        feat6Title: '100% 로컬 보안 · 경로 감지 & 8개국어 UI', feat6Desc: '유효하지 않은 즐겨찾기 경로 자동 감지와 통일된 경로 오류·업데이트 안내창을 제공합니다. 모든 데이터는 내 PC(storage.json)에 로컬 저장되며 JSON 백업/복원과 한국어·English·日本語·简体中文 등 앱 내 8개 언어 UI를 지원합니다.',
         guideBannerTitle: '단축키부터 백업·복원까지 한눈에 익히세요', guideBannerDesc: 'MEMTODO & FINDRUN 공식 통합 사용 설명서에서 Windows·macOS 설치 및 활용 팁을 확인하실 수 있습니다.', guideBannerCta: '상세 사용 설명서 열기',
         usecaseSectionTitle: '내 직무에 딱 맞는 바탕화면 세팅 예시', usecaseSectionDesc: '다크모드·파스텔 테마·일체형 달력·원클릭 접기 배치를 조합해<br class="hidden sm:inline" /> 나만의 데스크톱 컨트롤 타워를 만들어 보세요.',
         uc1Tag: '개발자 · 디자이너', uc1Title: '시안·빌드 폴더 직통 연결 & 다크모드', uc1Desc: '버전별 디자인 시안 폴더와 빌드 산출물 경로를 소제목별로 고정해 두고, 눈이 편안한 다크모드로 배치합니다.',
@@ -1100,9 +1114,9 @@
         heroTitle: 'Bring notes, tasks, schedules and files together with MEMTODO.',
         heroDesc: 'Organize tasks under clear sections, track deadlines and progress, and link the files and folders you need. Keep your monthly calendar and deadline reminders close at hand. Your workspace data stays on your computer and is not uploaded to external servers.',
         heroCtaDownloadHtml: '<span>Get Started for Free</span><span class="text-[11px] font-semibold text-blue-100 mt-0.5">(Windows · Mac)</span>', heroCtaGuide: 'Explore Features & Guide',
-        trustLocal: 'Workspace data stays on your computer', trustLang: 'Available in 8 in-app languages', trustTrial: 'Try PRO free for 7 days',
+        trustLocal: 'Workspace data stays on your computer', trustLang: '8 UI Languages (KO·EN·JA·ZH & more)', trustTrial: 'Try PRO free for 7 days',
         mockBadge: 'Interactive Layout Preview (Click to try!)',
-        mockLightBtn: 'Switch to Light Mode', mockDarkBtn: 'Switch to Dark Mode', mockToastBtn: 'Preview Deadline Alert',
+        mockLightBtn: 'Switch to Light Mode', mockDarkBtn: 'Switch to Dark Mode', mockToastBtn: 'Preview Deadline Alert', mockLangLabel: 'Supported UI (8 Languages):',
         mockCalTitle: 'Monthly Calendar', mockCalMonth: 'Nov 2026',
         dowSun: 'Sun', dowMon: 'Mon', dowTue: 'Tue', dowWed: 'Wed', dowThu: 'Thu', dowFri: 'Fri', dowSat: 'Sat',
         calEv12: 'Design Review', calEv19: 'Vendor Sync', calEv20: 'Pkg QA', calEv23: 'Minsoo PTO', calEv24: 'Sign-Off', calEv27: 'Weekly Sync',
@@ -1133,7 +1147,7 @@
         feat3Title: 'Integrated Monthly Calendar Sidebar', feat3Desc: 'Automatically detects screen space and attaches beside your note. Supports single deadlines, date ranges, recurring tasks, and D-Day badges.',
         feat4Title: 'Custom Deadline Alert Popups', feat4Desc: 'Never miss a deadline with dedicated bottom-right alert cards. Customize advance reminders and popup display duration.',
         feat5Title: 'One-Click Collapse · Snap & Auto-Align', feat5Desc: 'Collapse idle notes into compact header bars stacked neatly along your screen edge, or auto-arrange all windows via tray presets.',
-        feat6Title: '100% Local Privacy & 8-Language UI', feat6Desc: 'All data stays safely on your computer (storage.json) with one-click JSON backup/restore and instant 8-language UI switching.',
+        feat6Title: '100% Local Privacy & 8-Language UI', feat6Desc: 'All data stays safely on your computer (storage.json) with one-click JSON backup/restore and instant 8-language UI switching (English, 한국어, 日本語, 简体中文 & more).',
         guideBannerTitle: 'Master Shortcuts, Backup & OS Setup in Minutes', guideBannerDesc: 'Explore the official MEMTODO & FINDRUN user manual for Windows & macOS installation and productivity tips.', guideBannerCta: 'Open User Manual',
         usecaseSectionTitle: 'Desktop Setups Tailored to Your Role', usecaseSectionDesc: 'Combine Dark Mode, pastel themes, attached calendars,<br class="hidden sm:inline" /> and collapsed stacks to build your desktop command center.',
         uc1Tag: 'Developers · Designers', uc1Title: 'Direct Design & Build Folder Links in Dark Mode', uc1Desc: 'Keep versioned asset folders and build directories pinned by sub-section in an eye-friendly Dark Mode workspace.',
@@ -1203,9 +1217,9 @@
         heroTitle: 'メモ、タスク、予定、ファイルをMEMTODOでひとつに。',
         heroDesc: 'タスクを見出しごとに整理し、締切日と進捗をひと目で確認。関連ファイルやフォルダを直接リンクでき、月間カレンダーと締切通知もまとめて使えます。作業データはお使いのPCに保存され、外部サーバーへ送信されません。',
         heroCtaDownloadHtml: '<span>無料で始める</span><span class="text-[11px] font-semibold text-blue-100 mt-0.5">(Windows · Mac)</span>', heroCtaGuide: '機能と使い方を見る',
-        trustLocal: '作業データはPC内に保存', trustLang: 'アプリ内8言語に対応', trustTrial: 'PROを7日間無料で試用',
+        trustLocal: '作業データはPC内に保存', trustLang: '8言語UI（KO·EN·JA·ZHほか）', trustTrial: 'PROを7日間無料で試用',
         mockBadge: '実際のレイアウト体験（クリックして試せます！）',
-        mockLightBtn: 'ライトモード切替', mockDarkBtn: 'ダークモード切替', mockToastBtn: '締切通知プレビュー',
+        mockLightBtn: 'ライトモード切替', mockDarkBtn: 'ダークモード切替', mockToastBtn: '締切通知プレビュー', mockLangLabel: '対応言語（8言語）:',
         mockCalTitle: '月間スケジュール', mockCalMonth: '2026年11月',
         dowSun: '日', dowMon: '月', dowTue: '火', dowWed: '水', dowThu: '木', dowFri: '金', dowSat: '土',
         calEv12: 'デザイン確認', calEv19: '外注打ち合わせ', calEv20: 'パッケージ検収', calEv23: 'ミンス有給', calEv24: 'デザイン確定', calEv27: '定例会議',
@@ -1236,7 +1250,7 @@
         feat3Title: '付箋一体型の月間スケジュールカレンダー', feat3Desc: '画面の空きスペースを自動判定して付箋の横にカレンダーが結合。期間指定やD-Day表示にも対応しています。',
         feat4Title: '独自カスタム締切アラート通知', feat4Desc: '画面右下に専用通知カードを表示。事前通知や表示時間も自由に調整できます。',
         feat5Title: 'ワンクリック折りたたみ・吸着＆一括整列', feat5Desc: '使わない付箋はバー状に折りたたんで画面端に並べ、トレイから一括整列もできます。',
-        feat6Title: '100%ローカルセキュリティ＆8言語UI対応', feat6Desc: '全データは自分のPC内（storage.json）にのみ保存。JSONバックアップ/復元と8言語UI切り替えに対応しています。',
+        feat6Title: '100%ローカルセキュリティ＆8言語UI対応', feat6Desc: '全データは自分のPC内（storage.json）にのみ保存。JSONバックアップ/復元と日本語・English・한국어・简体中文など8言語UI切り替えに対応しています。',
         guideBannerTitle: 'ショートカットからバックアップ・OS別設定まで網羅', guideBannerDesc: 'MEMTODO & FINDRUN 公式取扱説明書で Windows・macOS の導入方法と活用術をご確認いただけます。', guideBannerCta: '取扱説明書を開く',
         usecaseSectionTitle: '職種別のデスクトップ活用レイアウト例', usecaseSectionDesc: 'ダークモード・パステルテーマ・一体型カレンダー・縦並び配置を組み合わせて<br class="hidden sm:inline" />自分だけのデスクトップ環境を作れます。',
         uc1Tag: 'エンジニア · デザイナー', uc1Title: 'デザイン・ビルドフォルダ直結＆ダークモード', uc1Desc: 'バージョン別のデザインフォルダや出力先を見出しごとに固定し、目に優しいダークモードで配置します。',
@@ -1306,9 +1320,9 @@
         heroTitle: '用 MEMTODO 集中管理备忘、待办、日程和文件。',
         heroDesc: '按分组整理待办事项，一目了然地查看截止日期和完成进度。可直接关联相关文件与文件夹，并配合月历和截止提醒使用。工作区数据保存在本地电脑，不会上传到外部服务器。',
         heroCtaDownloadHtml: '<span>免费开始使用</span><span class="text-[11px] font-semibold text-blue-100 mt-0.5">(Windows · Mac)</span>', heroCtaGuide: '查看功能与使用指南',
-        trustLocal: '工作区数据保存在本地电脑', trustLang: '软件内支持8种语言', trustTrial: '可免费试用PRO 7天',
+        trustLocal: '工作区数据保存在本地电脑', trustLang: '8种界面语言（KO·EN·JA·ZH等）', trustTrial: '可免费试用PRO 7天',
         mockBadge: '真实界面交互体验（可直接点击试用！）',
-        mockLightBtn: '切换浅色模式', mockDarkBtn: '切换深色模式', mockToastBtn: '预览截止提醒',
+        mockLightBtn: '切换浅色模式', mockDarkBtn: '切换深色模式', mockToastBtn: '预览截止提醒', mockLangLabel: '支持语言（8种）:',
         mockCalTitle: '月度日程日历', mockCalMonth: '2026年11月',
         dowSun: '日', dowMon: '一', dowTue: '二', dowWed: '三', dowThu: '四', dowFri: '五', dowSat: '六',
         calEv12: '设计评审', calEv19: '外包沟通', calEv20: '包装质检', calEv23: '敏秀年假', calEv24: '方案定稿', calEv27: '周会同步',
@@ -1339,7 +1353,7 @@
         feat3Title: '便签一体化月度日历侧边栏', feat3Desc: '自动检测屏幕空间并吸附在便签旁，支持单日截止、起止日期范围、重复日程及 D-Day 倒计时。',
         feat4Title: '独立自定义截止弹窗提醒', feat4Desc: '在屏幕右下角弹出醒目提醒卡片，支持准点、提前10分钟或自定义分钟提醒，并可调节弹窗停留时长。',
         feat5Title: '一键折叠 · 窗口磁吸与批量对齐', feat5Desc: '暂不查看的便签可一键折叠成标题栏竖向靠边停靠，托盘菜单一键执行右侧竖排或网格平铺整理。',
-        feat6Title: '100%本地隐私安全与8国语言', feat6Desc: '所有数据仅保存在本地计算机 (storage.json)，支持一键 JSON 备份恢复与软件内8国语言切换。',
+        feat6Title: '100%本地隐私安全与8国语言', feat6Desc: '所有数据仅保存在本地计算机 (storage.json)，支持一键 JSON 备份恢复与简体中文、English、日本語、한국어等软件内8种语言切换。',
         guideBannerTitle: '快捷键、数据备份及双系统安装全攻略', guideBannerDesc: '在 MEMTODO & FINDRUN 官方使用说明书中查看 Windows 与 macOS 详细教程。', guideBannerCta: '打开使用说明书',
         usecaseSectionTitle: '适配不同岗位的桌面布局示例', usecaseSectionDesc: '自由组合深色模式、柔和主题、一体化月历与折叠停靠，<br class="hidden sm:inline" />轻松打造专属桌面控制台。',
         uc1Tag: '开发者 · 设计师', uc1Title: '设计稿与构建目录直连 & 深色模式', uc1Desc: '按版本拆分设计稿与构建文件夹路径并固定在分组下，搭配护眼深色模式高效工作。',
@@ -1532,6 +1546,15 @@
         mockCalendarWindow.className = 'md:col-span-5 rounded-2xl border-2 border-slate-700 bg-slate-900 text-slate-100 shadow-note p-3 flex flex-col justify-between transition-colors duration-200';
         mockSectionCards.forEach(card => { card.className = 'mock-section-card rounded-xl bg-slate-800/90 border border-slate-700 p-2 transition-colors duration-200'; });
         mockTodoItems.forEach(el => { el.classList.remove('bg-white/95', 'border-slate-200/70'); el.classList.add('bg-slate-700/80', 'border-slate-600'); });
+        const langBar = document.getElementById('mockLangBar');
+        const langLbl = document.getElementById('mockLangLabel');
+        if (langBar) langBar.className = 'mt-3 pt-2.5 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 px-1 transition-colors';
+        if (langLbl) langLbl.className = 'text-[11px] font-extrabold text-slate-300';
+        if (langBar) langBar.querySelectorAll('span:not(#mockLangLabel)').forEach((b, idxBadge) => {
+          b.className = idxBadge === 0
+            ? 'px-2 py-0.5 rounded-md bg-blue-600 text-white shadow-2xs'
+            : 'px-2 py-0.5 rounded-md bg-slate-800 text-slate-100 border border-slate-700';
+        });
       } else {
         mockNoteWindow.className = 'md:col-span-7 rounded-2xl border-2 border-amber-300 bg-[#FFFDF0] text-slate-800 shadow-note flex flex-col overflow-hidden transition-colors duration-200';
         mockNoteHeader.className = 'px-3.5 py-2 bg-[#FEF08A] border-b border-amber-300/80 flex items-center justify-between transition-colors duration-200';
@@ -1540,6 +1563,15 @@
           card.className = i === 2 ? 'mock-section-card rounded-xl bg-[#F3E8FF] border border-purple-200/80 p-2 transition-colors duration-200' : 'mock-section-card rounded-xl bg-[#EFF6FF] border border-blue-200/80 p-2 transition-colors duration-200';
         });
         mockTodoItems.forEach(el => { el.classList.remove('bg-slate-700/80', 'border-slate-600'); el.classList.add('bg-white/95', 'border-slate-200/70'); });
+        const langBar = document.getElementById('mockLangBar');
+        const langLbl = document.getElementById('mockLangLabel');
+        if (langBar) langBar.className = 'mt-3 pt-2.5 border-t border-amber-200/90 flex flex-wrap items-center justify-between gap-2 px-1 transition-colors';
+        if (langLbl) langLbl.className = 'text-[11px] font-extrabold text-slate-700';
+        if (langBar) langBar.querySelectorAll('span:not(#mockLangLabel)').forEach((b, idxBadge) => {
+          b.className = idxBadge === 0
+            ? 'px-2 py-0.5 rounded-md bg-blue-600 text-white shadow-2xs'
+            : 'px-2 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200 shadow-2xs';
+        });
       }
       updateMockThemeButtonLabel();
     }
