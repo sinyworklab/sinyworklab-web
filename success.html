@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SINYWORK LAB — MEMTODO PRO 결제 완료 및 라이선스 키 신청</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://sinyworklab.com/success.html" />
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -26,6 +28,14 @@
     }
     html.dark body { color: #F8FAFC; background-color: #020617; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T1MMM2H9H4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T1MMM2H9H4');
+  </script>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
 
@@ -274,7 +284,17 @@
       updateThemeBtnLabel(langSelector.value, isDark);
     }
 
-    const rawLang = localStorage.getItem('sinywork_site_lang') || 'ko';
+    function detectInitialLang() {
+      const saved = localStorage.getItem('sinywork_site_lang');
+      if (saved) return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (browserLang.startsWith('ko')) return 'ko';
+      if (browserLang.startsWith('ja')) return 'ja';
+      if (browserLang.startsWith('zh')) return 'zh-CN';
+      return 'en';
+    }
+
+    const rawLang = detectInitialLang();
     const initLang = i18nSuccess[rawLang] ? rawLang : 'ko';
     langSelector.value = initLang;
     setTheme(localStorage.getItem('sinywork_site_theme') !== 'light');

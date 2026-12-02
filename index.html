@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://sinyworklab.com/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://sinyworklab.com/logo.png" />
+  <link rel="canonical" href="https://sinyworklab.com/" />
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -40,7 +41,17 @@
     @keyframes slideOutRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(28px); } }
     .toast-enter { animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .toast-exit { animation: slideOutRight 0.25s ease forwards; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T1MMM2H9H4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T1MMM2H9H4');
+  </script>
 </head>
 <body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
 
@@ -90,6 +101,20 @@
       </div>
     </div>
   </header>
+
+  <!-- 모바일(md 미만) 전용 퀵 탭 바 -->
+  <div class="md:hidden sticky top-16 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800 px-3 py-2">
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-extrabold whitespace-nowrap">
+      <a href="#memtodo-hero" class="px-3 py-1.5 rounded-full bg-blue-600 text-white shrink-0">MEMTODO</a>
+      <a href="#live-demos" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabDemo">데모</a>
+      <a href="#features" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabFeatures">기능</a>
+      <a href="#download-center" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabDownload">다운로드</a>
+      <a href="#pricing" class="px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 shrink-0" data-i18n="mobTabPricing">요금제</a>
+      <a href="#faq" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">FAQ</a>
+      <a href="guide.html" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabGuide">가이드</a>
+      <a href="findrun.html" class="px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 shrink-0">FINDRUN</a>
+    </div>
+  </div>
 
   <!-- 1. 히어로 섹션 + 실시간 인터랙티브 UI 목업 -->
   <section id="memtodo-hero" class="relative hero-grid-bg pt-12 pb-20 lg:pt-16 lg:pb-24 border-b border-slate-200/70 dark:border-slate-800">
@@ -966,10 +991,10 @@
           <input id="hwidRefInput" type="text" maxlength="19" placeholder="HWID (예: B1F4-98A2-CC01-33E9)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-bold text-slate-800 dark:text-white uppercase focus:border-blue-500 outline-none" />
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <button id="copyEmailOnlyBtn" type="button" onclick="copySupportEmail(this)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-blue-600 hover:bg-blue-700 transition-colors cursor-pointer"><i data-lucide="mail" class="w-3.5 h-3.5"></i><span>sinyworklab@gmail.com 복사</span></button>
+          <button id="copyEmailOnlyBtn" type="button" onclick="copySupportEmail(this)" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-blue-600 hover:bg-blue-700 transition-colors cursor-pointer"><i data-lucide="mail" class="w-3.5 h-3.5"></i><span data-i18n="modalCopyEmailBtn">sinyworklab@gmail.com 복사</span></button>
           <button id="copyClaimFormBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span data-i18n="modalCopyFormBtn">발급 신청 양식 복사하기</span></button>
         </div>
-        <div id="copyFeedbackMsg" class="hidden text-[11px] font-bold text-emerald-600 dark:text-emerald-400 text-center" data-i18n="modalCopyDone">✓ 신청 양식이 클립보드에 복사되었습니다! 이메일(sinyworklab@gmail.com)에 붙여넣어 전송해 주세요.</div>
+        <div id="copyFeedbackMsg" class="copy-email-feedback hidden text-[11px] font-bold text-emerald-600 dark:text-emerald-400 text-center" data-i18n="modalCopyDone">✓ 신청 양식이 클립보드에 복사되었습니다! 이메일(sinyworklab@gmail.com)에 붙여넣어 전송해 주세요.</div>
         <div class="rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 p-3 text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed space-y-1" data-i18n-html="modalInfoBoxHtml">
           <p>• <strong>발급 안내:</strong> 접수 후 영업일 기준 24시간 이내(보통 1~3시간 내) 이메일(sinyworklab@gmail.com)로 발송</p>
           <p>• <strong>라이선스·환불:</strong> 1 PC/Mac(HWID 1개) 영구 귀속되며, 키 발급 완료 후에는 환불이 제한됩니다. (기기 파손·교체 증빙 심사 시 생애 1회 예외 재발급 지원 · <a href="terms.html" class="underline text-slate-700 dark:text-slate-300 font-semibold">약관 보기</a>)</p>
@@ -1074,7 +1099,8 @@
         modalStep2Label: '결제 완료 후 라이선스 키 발급 신청 (HWID 입력)',
         modalStep2Desc: '결제 후 아래에 <strong>주문번호(또는 결제 이메일)</strong>와 앱 상단 왕관 아이콘에 표시된 <strong>16자리 기기 코드(HWID)</strong>를 입력한 뒤 <strong>이메일(sinyworklab@gmail.com)</strong>로 보내주세요. (국내 사용자는 카카오톡 채널 접수도 가능)',
         orderPh: '주문번호 또는 결제 이메일', hwidPh: 'HWID (예: B1F4-98A2-CC01-33E9)',
-        modalMailBtn: '이메일로 바로 보내기', modalCopyFormBtn: '발급 신청 양식 복사하기',
+        modalMailBtn: '이메일로 바로 보내기', modalCopyEmailBtn: 'sinyworklab@gmail.com 복사', modalCopyFormBtn: '발급 신청 양식 복사하기',
+        mobTabDemo: '데모', mobTabFeatures: '기능', mobTabDownload: '다운로드', mobTabPricing: '요금제', mobTabGuide: '가이드',
         modalCopyDone: '✓ 신청 양식이 클립보드에 복사되었습니다! 이메일(sinyworklab@gmail.com)에 붙여넣어 전송해 주세요.',
         modalInfoBoxHtml: '<p>• <strong>발급 안내:</strong> 접수 후 영업일 기준 24시간 이내(보통 1~3시간 내) 이메일(sinyworklab@gmail.com)로 발송</p><p>• <strong>라이선스·환불:</strong> 1 PC/Mac(HWID 1개) 영구 귀속되며, 키 발급 완료 후에는 환불이 제한됩니다. (기기 파손·교체 증빙 심사 시 생애 1회 예외 재발급 지원 · <a href="terms.html" class="underline text-slate-700 dark:text-slate-300 font-semibold">약관 보기</a>)</p>',
         modalTrialLink: '먼저 설치하고 7일 무료 체험하기', modalClose: '닫기',
@@ -1177,7 +1203,8 @@
         modalStep2Label: 'Step 2. Request Your License Key via Email (HWID)',
         modalStep2Desc: 'After payment, enter your <strong>Order ID (or checkout email)</strong> and your 16-character <strong>Hardware ID (HWID)</strong> shown under the Crown icon in MEMTODO, then send it to <strong>sinyworklab@gmail.com</strong>.',
         orderPh: 'Order ID or checkout email', hwidPh: 'HWID (e.g., B1F4-98A2-CC01-33E9)',
-        modalMailBtn: 'Send via Email', modalCopyFormBtn: 'Copy License Request Form',
+        modalMailBtn: 'Send via Email', modalCopyEmailBtn: 'Copy sinyworklab@gmail.com', modalCopyFormBtn: 'Copy License Request Form',
+        mobTabDemo: 'Demos', mobTabFeatures: 'Features', mobTabDownload: 'Download', mobTabPricing: 'Pricing', mobTabGuide: 'Guide',
         modalCopyDone: '✓ Request form copied to clipboard! Paste and send it to sinyworklab@gmail.com.',
         modalInfoBoxHtml: '<p>• <strong>Issuance:</strong> Sent to your email within 24 business hours (usually 1–3 hours)</p><p>• <strong>License &amp; Refunds:</strong> Bound to 1 PC/Mac (1 HWID). Refunds are limited once a license key is issued. (One-time lifetime HWID re-issue upon verified hardware failure/replacement · <a href="terms.html" class="underline text-slate-700 dark:text-slate-300 font-semibold">View Terms</a>)</p>',
         modalTrialLink: 'Install first & start 7-day free trial', modalClose: 'Close',
@@ -1280,7 +1307,8 @@
         modalStep2Label: 'Step 2. 決済完了後のライセンス発行申請 (メール受付)',
         modalStep2Desc: '決済後、<strong>注文番号（またはメールアドレス）</strong>とMEMTODO上部の王冠アイコンに表示される<strong>16桁のデバイスコード (HWID)</strong>を入力し、<strong>sinyworklab@gmail.com</strong> までメールでお送りください。',
         orderPh: '注文番号または決済メールアドレス', hwidPh: 'HWID（例: B1F4-98A2-CC01-33E9）',
-        modalMailBtn: 'メールで送信する', modalCopyFormBtn: '申請フォームをコピーする',
+        modalMailBtn: 'メールで送信する', modalCopyEmailBtn: 'sinyworklab@gmail.com をコピー', modalCopyFormBtn: '申請フォームをコピーする',
+        mobTabDemo: 'デモ', mobTabFeatures: '機能', mobTabDownload: 'ダウンロード', mobTabPricing: '料金', mobTabGuide: 'ガイド',
         modalCopyDone: '✓ 申請フォームをクリップボードにコピーしました！sinyworklab@gmail.com 宛てに貼り付けて送信してください。',
         modalInfoBoxHtml: '<p>• <strong>発行目安：</strong>受付後、営業日24時間以内（通常1〜3時間以内）にメールでお送りします</p><p>• <strong>ライセンス・返金：</strong>1 PC/Mac（1 HWID）に永久帰属し、キー発行後の返金は原則制限されます（機器故障・交換の客観的確認時に限り生涯1回の再発行に対応 · <a href="terms.html" class="underline text-slate-700 dark:text-slate-300 font-semibold">規約を見る</a>）</p>',
         modalTrialLink: '先にインストールして7日間無料体験を始める', modalClose: '閉じる',
@@ -1383,7 +1411,8 @@
         modalStep2Label: '第 2 步：付款后通过邮件申请激活密钥 (填写 HWID)',
         modalStep2Desc: '付款完成后，请在下方输入<strong>订单号（或付款邮箱）</strong>以及 MEMTODO 顶部皇冠图标中的<strong>16 位设备码 (HWID)</strong>，发送至 <strong>sinyworklab@gmail.com</strong> 即可。',
         orderPh: '订单号或付款邮箱', hwidPh: 'HWID（如: B1F4-98A2-CC01-33E9）',
-        modalMailBtn: '通过邮件发送', modalCopyFormBtn: '复制密钥申请模板',
+        modalMailBtn: '通过邮件发送', modalCopyEmailBtn: '复制 sinyworklab@gmail.com', modalCopyFormBtn: '复制密钥申请模板',
+        mobTabDemo: '演示', mobTabFeatures: '功能', mobTabDownload: '下载', mobTabPricing: '价格', mobTabGuide: '指南',
         modalCopyDone: '✓ 申请模板已复制到剪贴板！请粘贴发送至 sinyworklab@gmail.com。',
         modalInfoBoxHtml: '<p>• <strong>发放说明：</strong>提交后 24 个工作小时内（通常 1~3 小时）通过邮件发送</p><p>• <strong>授权与退款：</strong>永久绑定 1 台 PC/Mac（1 个 HWID），密钥发放后原则上不支持退款（设备损坏或更换经核实可享终身 1 次重发 · <a href="terms.html" class="underline text-slate-700 dark:text-slate-300 font-semibold">查看条款</a>）</p>',
         modalTrialLink: '先下载安装并开启 7 天免费试用', modalClose: '关闭',
@@ -1434,6 +1463,9 @@
         let fb = triggerEl.parentElement && triggerEl.parentElement.querySelector('.copy-email-feedback');
         if (!fb && triggerEl.nextElementSibling && triggerEl.nextElementSibling.classList.contains('copy-email-feedback')) {
           fb = triggerEl.nextElementSibling;
+        }
+        if (!fb && triggerEl.parentElement && triggerEl.parentElement.parentElement) {
+          fb = triggerEl.parentElement.parentElement.querySelector('.copy-email-feedback');
         }
         if (fb) {
           fb.textContent = msg;
@@ -1586,7 +1618,17 @@
     }
 
     const savedTheme = localStorage.getItem('sinywork_site_theme') !== 'light';
-    const savedLang = localStorage.getItem('sinywork_site_lang') || 'ko';
+    function detectInitialLang() {
+      const saved = localStorage.getItem('sinywork_site_lang');
+      if (saved) return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (browserLang.startsWith('ko')) return 'ko';
+      if (browserLang.startsWith('ja')) return 'ja';
+      if (browserLang.startsWith('zh')) return 'zh-CN';
+      return 'en';
+    }
+
+    const savedLang = detectInitialLang();
     langSelector.value = i18nIndex[savedLang] ? savedLang : 'ko';
     applyPageLanguage(langSelector.value);
     setSiteTheme(savedTheme);
@@ -1653,10 +1695,33 @@
       const text = buildClaimText();
       try {
         await navigator.clipboard.writeText(text);
+        const dict = i18nIndex[langSelector.value] || i18nIndex['ko'];
+        if (dict.modalCopyDone) copyFeedbackMsg.textContent = dict.modalCopyDone;
         copyFeedbackMsg.classList.remove('hidden');
-        setTimeout(() => copyFeedbackMsg.classList.add('hidden'), 4500);
+        clearTimeout(copyFeedbackMsg._t);
+        copyFeedbackMsg._t = setTimeout(() => copyFeedbackMsg.classList.add('hidden'), 4500);
       } catch (err) { alert(text); }
     });
+
+    // GA4 맞춤 전환 이벤트 (다운로드 · 결제 모달 · 결제 클릭)
+    function trackGaEvent(name, params) {
+      if (typeof gtag === 'function') {
+        gtag('event', name, params || {});
+      }
+    }
+    document.querySelectorAll('a[href*="MEMTODO-Setup-"]').forEach(el => {
+      el.addEventListener('click', () => trackGaEvent('file_download_click', { app_name: 'MEMTODO', platform: 'windows_x64', version: '1.0.1' }));
+    });
+    document.querySelectorAll('a[href*="-arm64.dmg"]').forEach(el => {
+      el.addEventListener('click', () => trackGaEvent('file_download_click', { app_name: 'MEMTODO', platform: 'macos_arm64', version: '1.0.1' }));
+    });
+    document.querySelectorAll('a[href$="MEMTODO-1.0.1.dmg"]').forEach(el => {
+      el.addEventListener('click', () => trackGaEvent('file_download_click', { app_name: 'MEMTODO', platform: 'macos_x64', version: '1.0.1' }));
+    });
+    const _openProBtn = document.getElementById('openLicenseGuideBtn');
+    if (_openProBtn) _openProBtn.addEventListener('click', () => trackGaEvent('pro_modal_open', { app_name: 'MEMTODO' }));
+    if (polarBtn) polarBtn.addEventListener('click', () => trackGaEvent('begin_checkout_click', { app_name: 'MEMTODO', method: 'polar_card', value: 9.99, currency: 'USD' }));
+    if (modalKakaoBtn) modalKakaoBtn.addEventListener('click', () => trackGaEvent('begin_checkout_click', { app_name: 'MEMTODO', method: 'kakao_bank_kr', value: 9900, currency: 'KRW' }));
   </script>
 
   <!-- Buy Me a Coffee 플로팅 후원 위젯 -->

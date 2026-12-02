@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://sinyworklab.com/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://sinyworklab.com/logo.png" />
+  <link rel="canonical" href="https://sinyworklab.com/guide.html" />
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -50,7 +51,17 @@
     html.dark kbd {
       color: #F1F5F9; background-color: #1E293B; border-color: #475569;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T1MMM2H9H4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T1MMM2H9H4');
+  </script>
 </head>
 <body class="antialiased selection:bg-blue-100 selection:text-slate-900">
 
@@ -105,6 +116,19 @@
       </div>
     </div>
   </header>
+
+  <!-- 사용 설명서 모바일(md 미만) 전용 퀵 목차 바 -->
+  <div class="md:hidden sticky top-16 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800 px-3 py-2">
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-extrabold whitespace-nowrap">
+      <a href="#sec-install" class="px-3 py-1.5 rounded-full bg-blue-600 text-white shrink-0" data-i18n="mobTabInstall">설치·보안</a>
+      <a href="#sec-memtodo" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">MEMTODO</a>
+      <a href="#sec-shortcuts" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabShortcuts">단축키</a>
+      <a href="#sec-backup" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabBackup">백업</a>
+      <a href="#sec-license" class="px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 shrink-0" data-i18n="mobTabLicense">PRO 인증</a>
+      <a href="#findrun-guide" class="px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 shrink-0">FINDRUN</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabHome">홈</a>
+    </div>
+  </div>
 
   <!-- 가이드 상단 배너 -->
   <div class="bg-slate-900 text-white py-12 border-b border-slate-800">
@@ -209,6 +233,7 @@
         toc4: '· 다중 선택 및 창 자동 정렬', toc5: '· 일체형 캘린더 & 마감 알림', toc6: '· 핵심 단축키 & 트레이/메뉴바',
         toc7: '· 데이터 백업/복원 & 업데이트', toc8: '· PRO 7일 체험 및 영구인증',
         tocPart3: 'FINDRUN 사용 설명서',
+        mobTabInstall: '설치·보안', mobTabShortcuts: '단축키', mobTabBackup: '백업', mobTabLicense: 'PRO 인증', mobTabHome: '홈',
         footerCopyright: '© 2026 All rights reserved.',
         footerGuide: '사용 설명서',
         footerTerms: '이용약관 · 환불정책',
@@ -229,6 +254,7 @@
         toc4: '· Multi-Select & Auto Window Snap', toc5: '· Calendar & Custom Alerts', toc6: '· Shortcuts & Tray / Menu Bar',
         toc7: '· Backup, Restore & Updates', toc8: '· 7-Day Trial & PRO Activation',
         tocPart3: 'FINDRUN User Guide',
+        mobTabInstall: 'Install', mobTabShortcuts: 'Shortcuts', mobTabBackup: 'Backup', mobTabLicense: 'PRO Key', mobTabHome: 'Home',
         footerCopyright: '© 2026 All rights reserved.',
         footerGuide: 'User Manual',
         footerTerms: 'Terms & Refund Policy',
@@ -249,6 +275,7 @@
         toc4: '・複数選択の一括移動とウィンドウ整列', toc5: '・一体型カレンダーとカスタム通知', toc6: '・ショートカットとトレイ/メニューバー',
         toc7: '・バックアップ・復元と更新', toc8: '・PRO 7日間体験と永久ライセンス',
         tocPart3: 'FINDRUN 使い方ガイド',
+        mobTabInstall: 'インストール', mobTabShortcuts: 'ショートカット', mobTabBackup: 'バックアップ', mobTabLicense: 'PRO認証', mobTabHome: 'ホーム',
         footerCopyright: '© 2026 All rights reserved.',
         footerGuide: '取扱説明書',
         footerTerms: '利用規約・返金ポリシー',
@@ -269,6 +296,7 @@
         toc4: '· 多选批量移动与窗口自动对齐', toc5: '· 一体化月历与自定义截止提醒', toc6: '· 核心快捷键与托盘/菜单栏',
         toc7: '· 数据备份恢复与版本更新', toc8: '· PRO 7天试用与永久激活',
         tocPart3: 'FINDRUN 使用说明',
+        mobTabInstall: '安装·安全', mobTabShortcuts: '快捷键', mobTabBackup: '备份', mobTabLicense: 'PRO激活', mobTabHome: '首页',
         footerCopyright: '© 2026 All rights reserved.',
         footerGuide: '详细使用说明书',
         footerTerms: '使用条款与退款政策',
@@ -1405,7 +1433,17 @@ const copyEmailMessages = {
     }
 
     const savedTheme = localStorage.getItem('sinywork_site_theme') !== 'light';
-    const savedLang = localStorage.getItem('sinywork_site_lang') || 'ko';
+    function detectInitialLang() {
+      const saved = localStorage.getItem('sinywork_site_lang');
+      if (saved) return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (browserLang.startsWith('ko')) return 'ko';
+      if (browserLang.startsWith('ja')) return 'ja';
+      if (browserLang.startsWith('zh')) return 'zh-CN';
+      return 'en';
+    }
+
+    const savedLang = detectInitialLang();
     langSelector.value = i18nGuideMeta[savedLang] ? savedLang : 'ko';
     applyGuideLanguage(langSelector.value);
     setSiteTheme(savedTheme);

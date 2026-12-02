@@ -8,6 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SINYWORK LAB — 이용약관 및 라이선스·환불 정책" />
   <meta property="og:image" content="https://sinyworklab.com/logo.png" />
+  <link rel="canonical" href="https://sinyworklab.com/terms.html" />
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -52,6 +53,14 @@
       word-break: break-all;
     }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T1MMM2H9H4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T1MMM2H9H4');
+  </script>
 </head>
 <body class="antialiased">
 
@@ -448,7 +457,17 @@
       updateThemeBtnLabel(policyLang.value, isDark);
     }
 
-    const rawSavedLang = localStorage.getItem('sinywork_site_lang') || 'ko';
+    function detectInitialLang() {
+      const saved = localStorage.getItem('sinywork_site_lang');
+      if (saved) return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (browserLang.startsWith('ko')) return 'ko';
+      if (browserLang.startsWith('ja')) return 'ja';
+      if (browserLang.startsWith('zh')) return 'zh-CN';
+      return 'en';
+    }
+
+    const rawSavedLang = detectInitialLang();
     const savedLang = uiMeta[rawSavedLang] ? rawSavedLang : 'ko';
     const savedTheme = localStorage.getItem('sinywork_site_theme') !== 'light';
     policyLang.value = savedLang;

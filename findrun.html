@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://sinyworklab.com/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://sinyworklab.com/logo.png" />
+  <link rel="canonical" href="https://sinyworklab.com/findrun.html" />
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -48,7 +49,17 @@
     html.dark .glass-nav { background: rgba(15, 23, 42, 0.88); }
     .hero-grid-bg { background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px); background-size: 24px 24px; }
     html.dark .hero-grid-bg { background-image: radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T1MMM2H9H4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T1MMM2H9H4');
+  </script>
 </head>
 <body class="antialiased selection:bg-emerald-200 selection:text-slate-900">
 
@@ -106,8 +117,21 @@
     </div>
   </header>
 
+  <!-- FINDRUN 모바일(md 미만) 전용 퀵 탭 바 -->
+  <div class="md:hidden sticky top-16 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800 px-3 py-2">
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-extrabold whitespace-nowrap">
+      <a href="#findrun-hero" class="px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 shrink-0">FINDRUN</a>
+      <a href="#live-demos" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabDemo">GIF 데모</a>
+      <a href="#comparison" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabComp">비교표</a>
+      <a href="#features" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabFeatures">핵심 기능</a>
+      <a href="#donate" class="px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 shrink-0" data-i18n="mobTabDonate">후원</a>
+      <a href="guide.html#findrun-guide" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" data-i18n="mobTabGuide">가이드</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 shrink-0">MEMTODO</a>
+    </div>
+  </div>
+
   <!-- 1. 히어로 섹션 + 실시간 검색 체험 -->
-  <section class="hero-grid-bg pt-14 pb-20 lg:pt-20 lg:pb-24 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+  <section id="findrun-hero" class="hero-grid-bg pt-14 pb-20 lg:pt-20 lg:pb-24 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
@@ -376,7 +400,7 @@
   </section>
 
   <!-- 3. 핵심 기능 6가지 카드 섹션 -->
-  <section class="py-20 bg-white dark:bg-slate-950 transition-colors">
+  <section id="features" class="py-20 bg-white dark:bg-slate-950 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-4xl mx-auto mb-14">
         <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400" data-i18n="featEyebrow">SPEED &amp; SIMPLICITY</span>
@@ -551,6 +575,7 @@
       'ko': {
         pageTitle: 'FINDRUN — 0.1초 초고속 파일·프로그램 실행 런처 | SINYWORK LAB',
         navGuide: '사용 설명서', navPricing: 'MEMTODO 요금제', navThemeToggle: '라이트모드',
+        mobTabDemo: 'GIF 데모', mobTabComp: '비교표', mobTabFeatures: '핵심 기능', mobTabDonate: '후원', mobTabGuide: '가이드',
         heroBadge: 'SINYWORK LAB FREEWARE · 개인·기업 100% 무료',
         heroTitleHtml: '파일도, 폴더도, 앱도 0.1초 만에<br />즉시 실행 — FINDRUN',
         heroDesc: '깊숙한 폴더 트리를 마우스로 클릭하며 헤매지 마세요.<br/>초성이나 파일명 일부만 입력하면 0.1초 만에 검색되고, 파일은 즉시 실행·폴더는 별도의 Windows 탐색기 창으로 바로 열립니다.',
@@ -625,6 +650,7 @@
       'en': {
         pageTitle: 'FINDRUN — 0.1s Ultra-Fast File & App Launcher | SINYWORK LAB',
         navGuide: 'User Guide', navPricing: 'MEMTODO Pricing', navThemeToggle: 'Light Mode',
+        mobTabDemo: 'GIF Demos', mobTabComp: 'Compare', mobTabFeatures: 'Features', mobTabDonate: 'Support', mobTabGuide: 'Guide',
         heroBadge: 'SINYWORK LAB FREEWARE · 100% Free for Personal & Commercial Use',
         heroTitleHtml: 'Launch Files, Folders &amp; Apps in 0.1s<br />— FINDRUN',
         heroDesc: 'Stop digging through nested folders with your mouse.<br/>Just type part of a filename or initials to find items in 0.1s — launch files immediately or open folders in a dedicated Windows Explorer window.',
@@ -699,6 +725,7 @@
       'ja': {
         pageTitle: 'FINDRUN — 0.1秒超高速ファイル・アプリランチャー | SINYWORK LAB',
         navGuide: '取扱説明書', navPricing: 'MEMTODO 料金', navThemeToggle: 'ライトモード',
+        mobTabDemo: 'GIFデモ', mobTabComp: '比較表', mobTabFeatures: '主な機能', mobTabDonate: '応援', mobTabGuide: 'ガイド',
         heroBadge: 'SINYWORK LAB FREEWARE · 個人・法人 100% 無料',
         heroTitleHtml: 'ファイルもフォルダも0.1秒で<br />即起動 — FINDRUN',
         heroDesc: '深いフォルダ階層をマウスで探す手間は不要。<br/>ファイル名の一部や子音を入力するだけで0.1秒で検索し、ファイルは即起動・フォルダは別のエクスプローラーウィンドウで開きます。',
@@ -773,6 +800,7 @@
       'zh-CN': {
         pageTitle: 'FINDRUN — 0.1秒极速文件与程序启动器 | SINYWORK LAB',
         navGuide: '使用说明书', navPricing: 'MEMTODO 价格', navThemeToggle: '浅色模式',
+        mobTabDemo: '动图演示', mobTabComp: '对比表', mobTabFeatures: '核心功能', mobTabDonate: '支持', mobTabGuide: '指南',
         heroBadge: 'SINYWORK LAB FREEWARE · 个人与企业 100% 免费',
         heroTitleHtml: '文件、文件夹与程序 0.1 秒<br />极速启动 — FINDRUN',
         heroDesc: '告别层层点击文件夹的繁琐操作。<br/>只需输入部分文件名或首字母，0.1 秒内完成检索，文件立即启动、文件夹直接以独立 Windows 资源管理器窗口打开。',
@@ -1069,7 +1097,17 @@
     });
 
     const savedTheme = localStorage.getItem('sinywork_site_theme') !== 'light';
-    const savedLang = localStorage.getItem('sinywork_site_lang') || 'ko';
+    function detectInitialLang() {
+      const saved = localStorage.getItem('sinywork_site_lang');
+      if (saved) return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (browserLang.startsWith('ko')) return 'ko';
+      if (browserLang.startsWith('ja')) return 'ja';
+      if (browserLang.startsWith('zh')) return 'zh-CN';
+      return 'en';
+    }
+
+    const savedLang = detectInitialLang();
     langSelector.value = i18nFindrun[savedLang] ? savedLang : 'ko';
     applyPageLanguage(langSelector.value);
     setSiteTheme(savedTheme);
@@ -1084,6 +1122,15 @@
       inputEl.value = '';
       renderResults('');
       inputEl.focus();
+    });
+
+    // GA4 맞춤 전환 이벤트 (FINDRUN 다운로드)
+    document.querySelectorAll('a[href*="FINDRUN_Setup_"]').forEach(el => {
+      el.addEventListener('click', () => {
+        if (typeof gtag === 'function') {
+          gtag('event', 'file_download_click', { app_name: 'FINDRUN', platform: 'windows_x64', version: '1.0.1' });
+        }
+      });
     });
   </script>
 
