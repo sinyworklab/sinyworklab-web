@@ -31,7 +31,7 @@
   </script>
   <style>
     body { font-family: 'Noto Sans KR', 'Inter', sans-serif; color: #0F172A; background-color: #FAFAFA; overflow-x: hidden; word-break: keep-all; transition: background-color 0.2s ease, color 0.2s ease; }
-    html[lang="ja"] body, html[lang="zh-CN"] body { word-break: normal; overflow-wrap: anywhere; }
+    html[lang="ja"] body, html[lang="zh-CN"] body, html[lang="zh-TW"] body { word-break: normal; overflow-wrap: anywhere; }
     html.dark body { color: #F8FAFC; background-color: #020617; }
     .glass-nav { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
     html.dark .glass-nav { background: rgba(15, 23, 42, 0.88); }
@@ -96,6 +96,7 @@
             <option value="en">English</option>
             <option value="ja">日本語</option>
             <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
           </select>
         </div>
       </div>
@@ -1473,6 +1474,114 @@
         footerGuide: '详细使用说明书', footerTerms: '使用条款与退款政策', footerPrivacy: '隐私政策', footerDonate: '☕ 打赏支持开发者',
         footerContactPrefix: '官方咨询与授权支持:',
         footerGithub: 'GitHub Releases', footerLocalNote: '100% Local Desktop Software'
+      },
+      'zh-TW': {
+        brandTitle: '從細微的不便出發，讓工作變得更好', brandTagline: 'Small Ideas. Better Work.', brandIntro: 'SINYWORK LAB 是一個小型獨立工作室，不忽視日常工作中的細小不便，而是透過親自思考、嘗試和改進，將想法變成更實用的工具。',
+        brandStep1Title: '因為自己需要，所以親手開發', brandStep1Desc: '反覆記錄備忘、查看待辦事項、尋找並開啟相關檔案，這些小麻煩不斷累積。為了讓實際工作更輕鬆，我們開始開發自己真正用得上的工具。',
+        brandStep2Title: '在親自使用中持續打磨', brandStep2Desc: '開發並不是終點。我們在日常使用中發現不便之處，逐步改進功能和操作流程，讓 MEMTODO 不斷完善。',
+        brandStep3Title: '因為不想只自己使用，所以分享出來', brandStep3Desc: '向身邊的人介紹後，大家覺得很方便，也建議讓更多人使用。受到這份鼓勵，我們決定公開這個原本供自己使用的工具，並開始提供購買。',
+        brandClosing: 'SINYWORK LAB 不追求炫技，而是專注於開發每天工作中真正用得上的小工具。', brandMeaning: 'SINY 是獨特的品牌名稱，WORK 代表工作，LAB 則代表思考、實驗與持續改進的空間。',
+        pageTitle: 'SINYWORK LAB — MEMTODO | 將備忘、待辦、行程和檔案集中管理', navGuide: '使用說明書', navPricing: '價格方案', navLifetimeBadge: '終身買斷', navThemeToggle: '淺色模式',
+        heroBadge: '支援 Windows 10/11 · macOS  |  免費開始，按需升級 PRO',
+        heroBrandLine: 'SINYWORK LAB · Small Ideas. Better Work.',
+        v101Title: 'v1.0.1 更新摘要',
+        v101Item1: '• 依截止日期整理分組待辦 & 自動偵測失效最愛路徑',
+        v101Item2: '• 最佳化深色模式日期時間圖示清晰度 & 同步月曆與分組配色',
+        v101Item3: '• 進入設定自動取消置頂、懸停展開預設關閉 & 支援調整摺疊寬度並修復寬度累加',
+        v101Item4: '• 統一路徑錯誤/更新提示彈窗 & 視窗全關後點擊系統匣恢復最後便籤',
+        heroTitle: '用 MEMTODO 集中管理備忘、待辦、行程和檔案。',
+        heroDesc: '依分組整理待辦事項，一目了然地查看截止日期和完成進度。可直接關聯相關檔案與資料夾，並搭配月曆和截止提醒使用。工作區資料保存在本機電腦，不會上傳到外部伺服器。',
+        heroCtaDownloadHtml: '<span>免費開始使用</span><span class="text-[11px] font-semibold text-blue-100 mt-0.5">(Windows · Mac)</span>', heroCtaGuide: '查看功能與使用指南',
+        trustLocal: '工作區資料保存在本機電腦', trustLang: '8種介面語言（KO·EN·JA·ZH等）', trustTrial: '可免費試用PRO 7天',
+        mockBadge: '真實介面互動體驗（可直接點擊試用！）',
+        mockLightBtn: '切換淺色模式', mockDarkBtn: '切換深色模式', mockToastBtn: '預覽截止提醒', mockLangLabel: '支援語言（8種）:',
+        mockCalTitle: '月度行程日曆', mockCalMonth: '2026年11月',
+        dowSun: '日', dowMon: '一', dowTue: '二', dowWed: '三', dowThu: '四', dowFri: '五', dowSat: '六',
+        calEv12: '設計評審', calEv19: '外包溝通', calEv20: '包裝品檢', calEv23: '敏秀特休', calEv24: '方案定稿', calEv27: '週會同步',
+        mockSelectedDate: '11/20(週五) 已選行程 (1)', mockSelectedTask: '產品包裝最終設計稿審核與下單',
+        mockNoteTitle: '2026 下半年產品發布籌備', mockSec1: '▼ 企劃與設計審核',
+        mockTask1: '金敏秀經理 - 審核主控台 UI 設計稿', mockFolder1: '01_UI設計稿_最終目錄',
+        mockTask2: '李智恩設計師 - 確認品牌視覺規範終稿', mockSec2: '▼ 外包製作與報價核對',
+        mockTask3: 'StudioOn 智敏 - 產品宣傳影片剪輯與字幕', mockFolder2: '02_推廣素材_原始目錄', mockDdayBadge: '11/20(週五) D-Day',
+        mockSec3: '▼ 最終核准與交付準備', mockTask4: '11/20(週五) 10:00~15:00 發布包最終驗收會',
+        mockFile1: '2026_下半年_商業計畫書_v1.pdf', mockBrandFooter: 'Developed by SINYWORK LAB · 2026',
+        toastHeader: '⏰ [最終核准與交付準備] 提前 10 分鐘提醒！', toastBody: '發布包最終驗收會 (10:00)',
+        demoSectionTitle: '數秒掌握核心互動動作動態預覽', demoSectionDesc: '直觀查看拖曳關聯工作資料夾、跨便籤移動分組與待辦，<br class="hidden sm:inline" />以及在月曆底部直接新增任務的真實體驗。',
+        demo1Badge: 'DEMO 01 · 拖曳關聯與一鍵開啟', demo1Title: '從檔案總管或 Finder 直接拖入', demo1Desc: '將工作資料夾或 PDF 拖放到任務卡片上即可產生連結徽章，按一下直接開啟目標路徑。',
+        demo2Badge: 'DEMO 02 · 跨便籤移動分組與待辦', demo2Title: '不同便籤間自由拖曳小標題與待辦', demo2Desc: '將分組小標題或多選的待辦事項直接拖曳至其他專案便籤，輕鬆調整工作分配。',
+        demo3Badge: 'DEMO 03 · 月曆底部即時新增待辦', demo3Title: '開啟月曆並在底部直接套用當日待辦', demo3Desc: '在便籤旁磁吸貼合的月曆中點擊日期，於底部輸入框直接新增任務並同步管理 D-Day。',
+        compTitle: '與傳統便籤及待辦工具有何不同？', compDesc: '將桌面便籤的隨手可用與專業行程、本機檔案管理融為一體。',
+        compColFeature: '比較項目', compColBasic: '系統內建桌面便籤', compColCloud: '常見雲端待辦軟體',
+        compR1: '桌面置頂固定與磁吸排列', compR1B: '僅支援手動拖動', compR1C: '需開啟獨立軟體或瀏覽器', compR1P: '圖釘置頂 + 一鍵自動對齊',
+        compR2: '工作資料夾與檔案拖曳關聯', compR2B: '不支援', compR2C: '需上傳至雲端伺服器', compR2P: '本機路徑即時關聯·一鍵直接開啟',
+        compR3: '分組小標題與即時進度條', compR3B: '僅支援純文字換行', compR3C: '部分支援', compR3P: '自動計算各分組完成百分比',
+        compR4: '便籤一體化月度日曆', compR4B: '不支援', compR4C: '需切換頁面或分頁', compR4P: '自動磁吸貼合在便籤左右側',
+        compR5: '資料隱私（外部伺服器傳輸）', compR5B: '本機儲存', compR5C: '儲存於外部雲端伺服器', compR5P: '100%本機電腦儲存 · 零雲端上傳',
+        compR6: '收費模式', compR6B: '免費（功能基礎）', compR6C: '按月持續訂閱扣款', compR6P: '一次性買斷終身使用 · 無訂閱費',
+        featuresTitle: '專為高效辦公打造的 6 大核心細節',
+        featuresDesc: '告別只能輸入純文字的傳統便籤，<br class="hidden sm:inline" />在一個輕量視窗中直接掌控工作檔案與截止時間。',
+        feat1Title: '分組小標題與即時進度條', feat1Desc: '依專案或負責人拆分小標題，直觀查看完成百分比。支援 Ctrl/Cmd 或 Shift 多選批次拖曳移動。',
+        feat2Title: '智慧檔案與資料夾拖曳附件', feat2Desc: '從檔案總管或 Finder 直接拖入資料夾或文件，自動辨識資料夾與附件圖示並支援一鍵開啟。',
+        feat3Title: '便籤一體化月度日曆側邊欄', feat3Desc: '自動偵測螢幕空間並吸附在便籤旁，支援單日截止、起迄日期範圍、重複行程及 D-Day 倒數計時。',
+        feat4Title: '獨立自訂截止彈窗提醒', feat4Desc: '在螢幕右下角彈出醒目提醒卡片，支援準點、提前10分鐘或自訂分鐘提醒，並可調節彈窗停留時長。',
+        feat5Title: '一鍵摺疊 · 視窗磁吸與批次對齊', feat5Desc: '暫不查看的便籤可一鍵摺疊成標題列直向靠邊停靠，系統匣選單一鍵執行右側直排或格狀平鋪整理。',
+        feat6Title: '100%本機隱私安全與8國語言', feat6Desc: '所有資料僅保存在本機電腦 (storage.json)，支援一鍵 JSON 備份還原與繁體中文、简体中文、English、日本語、한국어等軟體內8種語言切換。',
+        guideBannerTitle: '快捷鍵、資料備份及雙系統安裝全攻略', guideBannerDesc: '在 MEMTODO & FINDRUN 官方使用說明書中查看 Windows 與 macOS 詳細教學。', guideBannerCta: '開啟使用說明書',
+        usecaseSectionTitle: '適配不同職務的桌面版面範例', usecaseSectionDesc: '自由組合深色模式、粉彩主題、一體化月曆與摺疊停靠，<br class="hidden sm:inline" />輕鬆打造專屬桌面控制台。',
+        uc1Tag: '開發者 · 設計師', uc1Title: '設計稿與建置目錄直連 & 深色模式', uc1Desc: '依版本拆分設計稿與建置資料夾路徑並固定在分組下，搭配護眼深色模式高效工作。',
+        uc2Tag: '產品經理 · 企劃 · 行銷', uc2Title: '月度日曆 + 外包排程與截止 D-Day 掌控', uc2Desc: '左側吸附月曆總覽上線排程與會議週期，並將提案與報價單直接綁定至對應任務。',
+        uc3Tag: '行政辦公 · 自由工作者', uc3Title: '週期性結算彙報 & 準點彈窗提醒', uc3Desc: '將每週彙報與每月開立發票設為自動重複行程，透過右下角專屬彈窗避免遺漏截止時間。',
+        uc4Tag: '多專案並行 · 多工處理', uc4Title: '一鍵摺疊 & 依顏色直向停靠排列', uc4Desc: '同時推進多個專案時，可將便籤摺疊成精簡標題列依顏色直向排列在桌面一側，需要時點擊即刻展開。',
+        reviewSectionTitle: '搶先體驗使用者的真實一句話評價', reviewSectionDesc: '來自每天在電腦前高頻處理檔案與專案排程的實務工作者回饋。',
+        rev1Quote: '「把專案資料夾直接拖進待辦裡，點一下就能開啟真的太省事了，每天翻找資料夾的時間少了一大半。」', rev1Author: '金*勳 · UI/UX 設計師',
+        rev2Quote: '「公司內網安全規定不能用雲端筆記，MEMTODO 純本機保存還能直接吸附月曆，用了一天就決定買斷了。」', rev2Author: '朴*妍 · IT 產品企劃',
+        rev3Quote: '「受夠了每月扣款的訂閱制軟體，一次買斷終身擁有完全沒有負擔，體積小巧啟動極快。」', rev3Author: '李*洙 · 獨立開發者',
+        rev4Quote: '「右下角獨立彈出的截止提醒非常醒目，再也沒錯過外包交付和週報時間，深色模式質感也很好。」', rev4Author: '崔*智 · 品牌行銷營運',
+        dlTitle: '請依據您的作業系統選擇對應安裝檔', dlDesc: '所有安裝檔均已內建免費版與 7 天 PRO 免費試用功能。',
+        dlWinDesc: '適用於一般 Windows 10 / 11 (64位元) 桌上型與筆記型電腦。', dlWinBtn: '下載 Windows 版',
+        dlMacArmDesc: '專為 2020 年底及之後發布的 M1, M2, M3, M4 晶片 Mac 打造。', dlMacArmBtn: '下載 Mac (M1~M4) 版',
+        dlMacIntelDesc: '專為 2020 年之前發布的 Intel 處理器 Mac 打造。', dlMacIntelBtn: '下載 Mac (Intel) 版',
+        dlGuideNoticeHtml: '<span>下載安裝及解除系統安全性提示前，請務必先閱讀使用說明書。</span> <a href="guide.html#sec-install" class="underline font-extrabold text-amber-300 hover:text-amber-200">查看安裝與安全性提示指南 →</a>',
+        dlVtHeader: 'VirusTotal 安全掃描報告（依安裝檔雜湊核驗）',
+        dlVtNote: '簽章發布前可能出現系統提示，您可直接點擊查看各安裝檔報告。',
+        dlVtWinStat: '0/50 安全',
+        dlVtShortLink: '報告 →',
+        dlMacTip: '💡 <strong>系統需求：</strong>Windows 10/11 (64-bit) · macOS 12 Monterey 及以上（Apple M1~M4 / Intel）<br />Mac 首次開啟若提示「已損毀，無法打開」，請拖入「應用程式」資料夾後在終端機執行：<code class="bg-slate-800 text-emerald-300 px-1.5 py-0.5 rounded font-mono">xattr -cr /Applications/MEMTODO.app</code>',
+        pricingTitle: '告別按月扣款訂閱，<br class="hidden sm:inline" />一次買斷永久節省每天工作時間', pricingDesc: '安裝後點擊軟體頂部皇冠(👑)圖示即可開啟 7 天 PRO 免費試用。',
+        freeBadge: '永久免費', freePrice: '$0', freePriceSub: '(₩0)', freeSub: '/ 無時間限制', freeNote: '適合輕量級桌面便籤與日常待辦清單管理。',
+        freeF1: '建立便籤視窗，無限分組與待辦', freeF2: '內建 5 種粉彩護眼主題配色', freeF3: '視窗磁吸、一鍵排列及 JSON 備份還原', freeF4: '軟體內建 8 國語言介面切換', freeF5: '點擊頂部皇冠圖示開啟 7 天 PRO 免費試用', freeCta: '下載免費版本',
+        proSalePrice: '$9.99', proSalePriceSub: 'USD',
+        proSub: '終身買斷授權（$9.99 USD · 一次性付費，無訂閱費）', proNote: '綁定 1 台 PC/Mac · 免費包含 v1.x 全部功能更新',
+        proF1: '無限數量便籤視窗同時建立與排列', proF2: '檔案與資料夾拖曳關聯及一鍵快速開啟', proF3: '一體化月度日曆與自訂主題顏色', proF4: '獨立截止提醒彈窗（提前提醒 + 停留時間設定）', proF5: '夜間深色模式、重複行程、已完成自動歸底、全域快捷鍵', proCta: 'PRO 終身版購買與啟用指南',
+        proDisclaimerHtml: '購買前請查閱<a href="terms.html" class="underline hover:text-white">使用條款與授權·退款政策</a>。<br />企業批次採購諮詢：<button type="button" onclick="copySupportEmail(this)" class="text-slate-600 dark:text-slate-300 font-bold hover:underline cursor-pointer" title="Copy email">sinyworklab@gmail.com</button>',
+        modalTitle: 'PRO 終身版授權 · $9.99 USD', modalSubtitle: '一次性付費，綁定 1 台 PC/Mac 終身使用 · 無訂閱費',
+        modalStep1Label: '第 1 步：完成線上付款', modalCardTitle: '國際信用卡 / Apple Pay 即時付款', modalCardDesc: 'Visa · Mastercard · Apple Pay (Polar · $9.99 USD)',
+        modalStep2Label: '第 2 步：付款後透過信箱申請啟用金鑰 (填寫 HWID)',
+        modalStep2Desc: '付款完成後，請在下方輸入<strong>訂單編號（或付款信箱）</strong>以及 MEMTODO 頂部皇冠圖示中的<strong>16 位設備碼 (HWID)</strong>，寄送至 <strong>sinyworklab@gmail.com</strong> 即可。',
+        orderPh: '訂單編號或付款信箱', hwidPh: 'HWID（如: B1F4-98A2-CC01-33E9）',
+        modalMailBtn: '透過電子郵件寄送', modalCopyEmailBtn: '複製 sinyworklab@gmail.com', modalCopyFormBtn: '複製金鑰申請範本',
+        mobTabDemo: '演示', mobTabFeatures: '功能', mobTabDownload: '下載', mobTabPricing: '價格', mobTabGuide: '指南',
+        modalCopyDone: '✓ 申請範本已複製到剪貼簿！請貼上寄送至 sinyworklab@gmail.com。',
+        modalInfoBoxHtml: '<p>• <strong>發放說明：</strong>提交後 24 個工作小時內（通常 1~3 小時）透過電子郵件寄送</p><p>• <strong>授權與退款：</strong>永久綁定 1 台 PC/Mac（1 個 HWID），金鑰發放後原則上不支援退款（設備損壞或更換經核實可享終身 1 次重發 · <a href="terms.html" class="underline text-slate-700 dark:text-slate-300 font-semibold">查看條款</a>）</p>',
+        modalTrialLink: '先下載安裝並開啟 7 天免費試用', modalClose: '關閉',
+        donateBadge: 'SUPPORT INDIE DEVELOPER',
+        donateTitle: 'SINYWORK LAB 的工具是否提升了您的工作效率？', donateDesc: '您的自願贊助將直接支持獨立開發者持續更新無廣告的輕量級辦公工具，<br class="hidden sm:inline" />並推出更多實用免費軟體！',
+        donatePerks1Title: '⚡ 日常省時體驗', donatePerks1Desc: '便籤、行程與檔案關聯減少重複操作',
+        donatePerks2Title: '☕ 輕鬆無壓支持', donatePerks2Desc: '無訂閱壓力，想支持時請喝杯咖啡即可',
+        donatePerks3Title: '🛠️ 更新與免費工具', donatePerks3Desc: '助力持續最佳化與 FINDRUN 等免費工具開發',
+        donateCta: '請開發者喝杯咖啡 (Buy Me a Coffee)', donateFeedbackCta: '💬 功能建議與回饋', donateNotice: '※ 開發者贊助屬於自願支持，不包含 MEMTODO PRO 啟用金鑰。',
+        findrunBannerTitle: '0.1秒極速檔案與程式啟動器，FINDRUN', findrunBannerDesc: '按下快捷鍵即可秒搜並開啟常用資料夾與文件，與 MEMTODO 搭配使用效率翻倍。', findrunBannerCta: '了解 FINDRUN 詳情',
+        faqTitle: '常見問題解答',
+        faq1Q: 'Q. Windows 或 macOS 首次安裝時跳出安全性提示或「已損毀，無法打開」，軟體安全嗎？',
+        faq1A: '<p>是的，100% 安全。尚未辦理付費系統公證的獨立軟體在首次執行時可能會跳出安全性提示。</p><p>• <strong>Windows：</strong>在「Windows 已保護您的電腦」提示中點擊<strong>［其他資訊］</strong>，然後點擊<strong>［仍要執行］</strong>。</p><p>• <strong>macOS（「已損毀，無法打開」）：</strong>先點<strong>［取消］</strong>，將軟體移入<strong>應用程式</strong>資料夾後，在<strong>終端機</strong>執行 <code class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-xs text-slate-900 dark:text-slate-200">xattr -cr /Applications/MEMTODO.app</code> 即可正常啟動。</p>',
+        faq2Q: 'Q. 購買 PRO 終身買斷版後如何啟用授權及更換設備？',
+        faq2A: '<p>1) 點擊<strong>［PRO 終身版購買與啟用指南］</strong>，透過信用卡/Apple Pay（Polar）完成付款。</p><p>2) 點擊 MEMTODO 頂部皇冠圖示複製 16 位<strong>設備碼（HWID）</strong>，連同訂單編號寄信至 <button type="button" onclick="copySupportEmail(this)" class="text-slate-600 dark:text-slate-300 font-bold hover:underline cursor-pointer" title="Copy email">sinyworklab@gmail.com</button>，通常 1~3 小時內（最長 24 個工作小時）發放金鑰。</p><p>3) 授權永久綁定 <strong>1 台 PC/Mac（1 個 HWID）</strong>；如遇設備損壞或更換且經核實，支援<strong>終身 1 次</strong>免費重新發放。（<a href="terms.html" class="text-blue-600 dark:text-blue-400 underline font-bold">查看詳情</a>）</p>',
+        faq3Q: 'Q. 發布新版本更新時，需要先解除安裝舊版本再安裝嗎？',
+        faq3A: '不需要解除安裝舊版本。直接執行新安裝檔覆蓋安裝即可，<strong>原有便籤、待辦、設定及 PRO 授權資訊將完整保留</strong>。',
+        footerCopyright: '© 2026 All rights reserved.',
+        footerGuide: '詳細使用說明書', footerTerms: '使用條款與退款政策', footerPrivacy: '隱私權政策', footerDonate: '☕ 贊助支持開發者',
+        footerContactPrefix: '官方諮詢與授權支援:',
+        footerGithub: 'GitHub Releases', footerLocalNote: '100% Local Desktop Software'
       }
     };
 
@@ -1481,7 +1590,8 @@
       'ko': '✓ sinyworklab@gmail.com 주소가 복사되었습니다. 사용 중인 메일로 보내주세요!',
       'en': '✓ Copied sinyworklab@gmail.com to clipboard! Paste it into your email client.',
       'ja': '✓ sinyworklab@gmail.com をコピーしました！お使いのメールに貼り付けて送信してください。',
-      'zh-CN': '✓ 已复制 sinyworklab@gmail.com！请粘贴到您的邮箱中发送。'
+      'zh-CN': '✓ 已复制 sinyworklab@gmail.com！请粘贴到您的邮箱中发送。',
+      'zh-TW': '✓ 已複製 sinyworklab@gmail.com！請貼上至您的電子郵件信箱寄出。'
     };
 
     async function copySupportEmail(triggerEl) {
@@ -1525,7 +1635,7 @@
     function updateThemeToggleLabel(lang, isDark) {
       const span = themeToggleBtn.querySelector('span');
       if (!span) return;
-      const labels = { 'ko': isDark ? '라이트모드' : '다크모드', 'en': isDark ? 'Light Mode' : 'Dark Mode', 'ja': isDark ? 'ライトモード' : 'ダークモード', 'zh-CN': isDark ? '浅色模式' : '深色模式' };
+      const labels = { 'ko': isDark ? '라이트모드' : '다크모드', 'en': isDark ? 'Light Mode' : 'Dark Mode', 'ja': isDark ? 'ライトモード' : 'ダークモード', 'zh-CN': isDark ? '浅色模式' : '深色模式', 'zh-TW': isDark ? '淺色模式' : '深色模式' };
       span.textContent = labels[lang] || labels['ko'];
     }
 
@@ -1663,7 +1773,10 @@
       const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
       if (browserLang.startsWith('ko')) return 'ko';
       if (browserLang.startsWith('ja')) return 'ja';
-      if (browserLang.startsWith('zh')) return 'zh-CN';
+      if (browserLang.startsWith('zh')) {
+        if (browserLang.includes('tw') || browserLang.includes('hk') || browserLang.includes('mo') || browserLang.includes('hant')) return 'zh-TW';
+        return 'zh-CN';
+      }
       return 'en';
     }
 

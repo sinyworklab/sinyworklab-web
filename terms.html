@@ -37,7 +37,7 @@
       word-break: keep-all;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    html[lang="ja"] body, html[lang="zh-CN"] body {
+    html[lang="ja"] body, html[lang="zh-CN"] body, html[lang="zh-TW"] body {
       word-break: normal;
       overflow-wrap: anywhere;
     }
@@ -93,6 +93,7 @@
             <option value="en">English</option>
             <option value="ja">日本語</option>
             <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
           </select>
         </div>
 
@@ -335,6 +336,65 @@
         </ul>
       </section>
     </div>
+
+    <!-- 중국어(번체) 본문 -->
+    <div id="content-zh-TW" class="policy-card hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-8 transition-colors">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-extrabold mb-2">TERMS OF SERVICE &amp; LICENSE POLICY</span>
+        <h1 class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">使用條款與授權·退款政策</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">生效日期：2026年11月21日 · 營運方：SINYWORK LAB（聯絡信箱：sinyworklab@gmail.com）</p>
+      </div>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">第一條（目的與適用範圍）</h2>
+        <p>本條款旨在規定 SINYWORK LAB（以下簡稱「開發者」）所提供的桌面軟體（MEMTODO、FINDRUN 等）及官方網站（sinyworklab.com）的使用條件、軟體授權及退款政策。</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">第二條（軟體授權與使用範圍）</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>免費版（MEMTODO Free / FINDRUN）：</strong>個人、企業及機構均可在辦公環境中無期限免費使用。嚴禁對程式進行反編譯、竄改或有償轉售。</li>
+          <li><strong>MEMTODO PRO 終身買斷授權（1 台 PC/Mac）：</strong>一次性付費後，授權永久綁定購買者本人的 <strong>1 台 PC 或 Mac（首次登記的 16 位硬體識別碼 HWID）</strong>。</li>
+          <li><strong>版本更新支援：</strong>購買 PRO 終身授權後，大版本 <code class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-xs">v1.x</code> 內的所有功能升級與問題修復更新均免費提供，無需額外費用。</li>
+          <li><strong>禁止複製與共享：</strong>發放的授權金鑰僅限購買者本人使用，不得轉讓、出借、轉售或在公開平台傳播。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 sm:p-5">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-amber-300">第三條（設備損壞或更換時的例外重發規則）</h2>
+        <p>為防止授權濫用或多人共享，不支援因個人原因或新增設備（如家中與辦公室電腦同時使用）而申請重複金鑰。</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>例外重發條件：</strong>僅當原綁定設備因物理損壞、更換主機板、報廢或重灌清空等原因<strong>徹底刪除 MEMTODO 且無法繼續使用時，憑客觀證明文件（維修單據、硬體更換憑證或報廢證明等）經開發者審核通過後，整個授權週期內可享最多 1 次（終身 1 次）新 HWID 金鑰重發</strong>。</li>
+          <li>申請重發時須同意從原設備永久解除安裝本軟體；如同一訂單出現多次異常重發請求，開發者有權拒絕。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">第四條（付款、金鑰發放與退款政策）</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>銷售價格：</strong>國際信用卡及 Apple Pay（Polar）線上支付統一售價為 $9.99 USD（一次性買斷·綁定 1 台 PC/Mac）。</li>
+          <li><strong>發放時效：</strong>付款完成後，提交訂單編號（或付款信箱）與 16 位 HWID，將在 24 個工作小時內（通常 1~3 小時）透過電子郵件寄送永久啟用金鑰。</li>
+          <li><strong>可退款情形（金鑰發放前）：</strong>付款後若您的專屬 HWID 授權金鑰<strong>尚未產生或發放</strong>，可在付款之日起 7 日內申請全額退款。</li>
+          <li><strong>退款限制（金鑰發放後）：</strong>由於數位授權金鑰為針對特定設備（HWID）一對一產生並永久綁定，<strong>授權金鑰正常發放並送達後，原則上不支援因個人改變心意或未確認系統需求（Windows 10/11 64-bit、macOS 12 及以上）而提出的退款</strong>。購買前請務必透過免費版及軟體內建的 7 天 PRO 免費試用確認相容性。</li>
+          <li><strong>自願贊助說明：</strong>透過 Buy Me a Coffee 進行的開發者贊助屬於純自願支持，不包含 MEMTODO PRO 授權金鑰。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">第五條（本機資料儲存與免責聲明）</h2>
+        <p>MEMTODO 的所有便籤與行事曆資料均保存在使用者本機電腦（<code class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-xs">storage.json</code>），不會上傳至外部雲端伺服器。為防止設備故障或系統重灌導致資料遺失，請定期使用軟體內建的 <strong>JSON 備份功能</strong>；因未備份導致的本機資料損失，開發者不承擔法律責任。</p>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-6">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">第六條（開源軟體授權聲明）</h2>
+        <p>本軟體及官方網站包含以下開源元件，並嚴格遵守各自開源協議：</p>
+        <ul class="list-disc pl-5 space-y-1 text-xs text-slate-600 dark:text-slate-400 font-mono">
+          <li>Electron (MIT License) — Copyright (c) Electron contributors</li>
+          <li>Lucide Icons (ISC / MIT License) — Copyright (c) Lucide Contributors</li>
+          <li>Tailwind CSS (MIT License) — Copyright (c) Tailwind Labs, Inc.</li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2 transition-colors">
@@ -399,6 +459,16 @@
         light: '浅色模式',
         dark: '深色模式',
         copied: '✓ 已复制 sinyworklab@gmail.com！'
+      },
+      'zh-TW': {
+        pageTitle: 'SINYWORK LAB — 使用條款與授權·退款政策',
+        backHome: '← 返回首頁',
+        guide: '使用說明書',
+        terms: '使用條款與退款政策',
+        privacy: '隱私權政策',
+        light: '淺色模式',
+        dark: '深色模式',
+        copied: '✓ 已複製 sinyworklab@gmail.com！'
       }
     };
 
@@ -442,7 +512,7 @@
       footerTermsLink.textContent = m.terms;
       footerPrivacyLink.textContent = m.privacy;
 
-      ['ko', 'en', 'ja', 'zh-CN'].forEach(code => {
+      ['ko', 'en', 'ja', 'zh-CN', 'zh-TW'].forEach(code => {
         const el = document.getElementById('content-' + code);
         if (el) el.classList.toggle('hidden', code !== validLang);
       });
@@ -463,7 +533,10 @@
       const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
       if (browserLang.startsWith('ko')) return 'ko';
       if (browserLang.startsWith('ja')) return 'ja';
-      if (browserLang.startsWith('zh')) return 'zh-CN';
+      if (browserLang.startsWith('zh')) {
+        if (browserLang.includes('tw') || browserLang.includes('hk') || browserLang.includes('mo') || browserLang.includes('hant')) return 'zh-TW';
+        return 'zh-CN';
+      }
       return 'en';
     }
 

@@ -31,7 +31,7 @@
       word-break: keep-all;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    html[lang="ja"] body, html[lang="zh-CN"] body {
+    html[lang="ja"] body, html[lang="zh-CN"] body, html[lang="zh-TW"] body {
       word-break: normal;
       overflow-wrap: anywhere;
     }
@@ -86,6 +86,7 @@
             <option value="en">English</option>
             <option value="ja">日本語</option>
             <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
           </select>
         </div>
 
@@ -230,6 +231,40 @@
         <p class="font-bold text-slate-900 dark:text-white">• 官方邮箱：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 underline">sinyworklab@gmail.com</a></p>
       </section>
     </div>
+
+    <!-- 중국어(번체) 본문 -->
+    <div id="privacy-zh-TW" class="policy-card hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs space-y-8 transition-colors">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold mb-2">PRIVACY POLICY</span>
+        <h1 class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">隱私權政策</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">生效日期：2026年11月21日 · 資料管理方：SINYWORK LAB（sinyworklab@gmail.com）</p>
+      </div>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 sm:p-5">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-emerald-300">1. 工作資料 100% 本機儲存原則（絕不上傳外部伺服器）</h2>
+        <p>SINYWORK LAB 旗下的桌面端軟體（MEMTODO、FINDRUN）<strong>絕不會將</strong>您撰寫的便籤內容、待辦事項、關聯的檔案/資料夾路徑或本機索引清單上傳或蒐集至任何外部雲端伺服器。所有工作資料僅安全保存在您本人的 PC/Mac 本機儲存空間（<code class="bg-white/80 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-xs">storage.json</code>）中。</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">2. 為發放授權而蒐集的最少資訊及用途</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>蒐集項目：</strong>購買者電子郵件信箱、訂單編號（Order ID）、16 位設備識別碼（HWID）及客戶諮詢紀錄。</li>
+          <li><strong>使用目的：</strong>產生並寄送 MEMTODO PRO 終身授權金鑰、核驗設備損壞或更換時的例外重發資格，以及提供售後技術支援。</li>
+          <li><strong>保存期限：</strong>僅在終身授權服務及核驗所需期間內安全保存；如使用者申請刪除，我們將在核實後及時銷毀（法令另有保存期限規定者除外）。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">3. 第三方付款處理說明</h2>
+        <p>線上信用卡及 Apple Pay 付款均由官方備案商戶（Merchant of Record）<strong>Polar (polar.sh)</strong> 進行加密安全處理。SINYWORK LAB 不會直接蒐集或儲存您的信用卡號或銀行帳戶密碼等敏感財務資訊。</p>
+      </section>
+
+      <section class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">4. 使用者權利與聯絡方式</h2>
+        <p>您可隨時聯絡我們查詢、更正或申請刪除您的授權登記資訊。如有任何隱私權相關疑問，請寄信至：</p>
+        <p class="font-bold text-slate-900 dark:text-white">• 官方信箱：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 underline">sinyworklab@gmail.com</a></p>
+      </section>
+    </div>
   </main>
 
   <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2 transition-colors">
@@ -289,6 +324,15 @@
         privacy: '隐私政策',
         light: '浅色模式',
         dark: '深色模式'
+      },
+      'zh-TW': {
+        pageTitle: 'SINYWORK LAB — 隱私權政策',
+        backHome: '← 返回首頁',
+        guide: '使用說明書',
+        terms: '使用條款與退款政策',
+        privacy: '隱私權政策',
+        light: '淺色模式',
+        dark: '深色模式'
       }
     };
 
@@ -309,7 +353,7 @@
       footerTermsLink.textContent = m.terms;
       footerPrivacyLink.textContent = m.privacy;
 
-      ['ko', 'en', 'ja', 'zh-CN'].forEach(code => {
+      ['ko', 'en', 'ja', 'zh-CN', 'zh-TW'].forEach(code => {
         const el = document.getElementById('privacy-' + code);
         if (el) el.classList.toggle('hidden', code !== validLang);
       });
@@ -330,7 +374,10 @@
       const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
       if (browserLang.startsWith('ko')) return 'ko';
       if (browserLang.startsWith('ja')) return 'ja';
-      if (browserLang.startsWith('zh')) return 'zh-CN';
+      if (browserLang.startsWith('zh')) {
+        if (browserLang.includes('tw') || browserLang.includes('hk') || browserLang.includes('mo') || browserLang.includes('hant')) return 'zh-TW';
+        return 'zh-CN';
+      }
       return 'en';
     }
 

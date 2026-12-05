@@ -43,7 +43,7 @@
       word-break: keep-all;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    html[lang="ja"] body, html[lang="zh-CN"] body { word-break: normal; overflow-wrap: anywhere; }
+    html[lang="ja"] body, html[lang="zh-CN"] body, html[lang="zh-TW"] body { word-break: normal; overflow-wrap: anywhere; }
     html.dark body { color: #F8FAFC; background-color: #020617; }
     .glass-nav { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
     html.dark .glass-nav { background: rgba(15, 23, 42, 0.88); }
@@ -111,6 +111,7 @@
             <option value="en">English</option>
             <option value="ja">日本語</option>
             <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
           </select>
         </div>
       </div>
@@ -195,7 +196,7 @@
             <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i> <span data-i18n="trustFree">광고·결제 없는 완전 무료</span></span>
             <span class="flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i> <span data-i18n="trustLight">관리자 권한 불필요 · 초경량 상주</span></span>
             <span class="flex items-center gap-1.5"><i data-lucide="shield" class="w-4 h-4 text-slate-600 dark:text-slate-400"></i> <span data-i18n="trustLocal">100% 오프라인 로컬 인덱싱</span></span>
-            <span class="flex items-center gap-1.5"><i data-lucide="globe" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i> <span data-i18n="trustLangs">KO · EN · JA 지원</span></span>
+            <span class="flex items-center gap-1.5"><i data-lucide="globe" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i> <span data-i18n="trustLangs">KO · EN · JA · 繁體中文 지원</span></span>
           </div>
         </div>
 
@@ -244,11 +245,12 @@
                 </a>
               </div>
               <div class="px-4 py-2 bg-slate-950/90 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <span class="font-bold text-slate-400" data-i18n="findrunMockLangLabel">지원 언어 (3개국):</span>
+                <span class="font-bold text-slate-400" data-i18n="findrunMockLangLabel">지원 언어 (4개국):</span>
                 <div class="flex flex-wrap items-center gap-1.5 font-bold">
                   <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="findrunLangKo">한국어</span>
                   <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 border border-slate-700" data-i18n="findrunLangEn">영어</span>
                   <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 border border-slate-700" data-i18n="findrunLangJa">일본어</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 border border-slate-700" data-i18n="findrunLangZhTW">중국어(번체)</span>
                 </div>
               </div>
             </div>
@@ -598,14 +600,14 @@
         update3: '• 하위 폴더 실시간 변경 감지(ReadDirectoryChangesW) 및 시스템 노이즈 차단으로 즉시 부분 색인',
         update4: '• 환경 설정(⚙) 검색 대상 폴더 목록 확장 및 한글 초성·수식(=)·명령(>)·13종 테마 지원',
         smartscreenTip: "💡 Windows 설치 시 'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행]을 눌러주세요.",
-        trustFree: '광고·결제 없는 완전 무료', trustLight: '관리자 권한 불필요 · 초경량 상주', trustLocal: '100% 오프라인 로컬 인덱싱', trustLangs: 'KO · EN · JA 지원',
+        trustFree: '광고·결제 없는 완전 무료', trustLight: '관리자 권한 불필요 · 초경량 상주', trustLocal: '100% 오프라인 로컬 인덱싱', trustLangs: 'KO · EN · JA · 繁體中文 지원',
         mockBadge: '실시간 검색 체험 (직접 타이핑해 보세요!)', mockClear: '초기화',
         mockQuickTry: '빠른 입력:',
         mockSearchPh: '검색어 입력 (예: 시안, ext:xlsx, =45000*1.1, >cmd, dup:...)',
         mockEmpty: '일치하는 파일이나 명령어가 없습니다.',
         mockHintLeft: 'Enter 파일 실행 · 폴더는 새 탐색기 창 열기', mockHintRight: '📖 검색 문법 가이드 내장',
         demoPerkText: '실제 앱: 7종 정렬·탐색기식 미리보기·묶음 드래그 모두 무료',
-        demoDonateLink: '☕ 편하게 쓰셨다면 커피 한 잔 후원', findrunMockLangLabel: '지원 언어 (3개국):', findrunLangKo: '한국어', findrunLangEn: '영어', findrunLangJa: '일본어',
+        demoDonateLink: '☕ 편하게 쓰셨다면 커피 한 잔 후원', findrunMockLangLabel: '지원 언어 (4개국):', findrunLangKo: '한국어', findrunLangEn: '영어', findrunLangJa: '일본어', findrunLangZhTW: '중국어(번체)',
         demoSectionTitle: '백 마디 설명보다 빠른 핵심 동작 미리보기',
         demoSectionDesc: '0.1초 검색 후 파일 즉시 실행·폴더 새 탐색기 열기, 상단 즐겨찾기 바 고정,<br class="hidden sm:inline" /> 우측 하이브리드 미리보기 패널까지 실제 동작 흐름을 확인해 보세요.',
         demo1Badge: 'DEMO 01 · 검색 후 파일·폴더 즉시 실행',
@@ -643,7 +645,7 @@
         f3Title: '고급 검색 연산자 · 계산기 · 시스템 명령', f3Desc: '!제외, ext:, re:정규식, dup:중복파일은 물론 =수식 계산과 >cmd 명령 실행까지 지원합니다.<br/>상단 📖 아이콘을 누르면 정리된 검색 문법 안내창이 바로 열립니다.',
         f4Title: '상단 폴더·앱 즐겨찾기 & 묶음 드래그', f4Desc: '자주 여는 폴더와 프로그램 아이콘을 상단 즐겨찾기 바에 끌어다 놓고 이름 변경·순서 조정을 할 수 있습니다.<br/>검색 결과에서 여러 파일을 다중 선택해 외부 앱으로 한 번에 드래그(Batch Drag)할 수 있습니다.',
         f5Title: '초고속 색인 캐시 & 즉각적인 초기 반응', f5Desc: 'os.scandir 고속 수집과 가상 리스트 렌더링, 변경된 폴더만 부분 재스캔하는 구조로 매끄럽게 동작합니다.<br/>프로그램 실행과 설정(⚙) 창 오픈 딜레이까지 최소화했습니다.',
-        f6Title: '파스텔·다크 13종 테마 & 100% 완전 무료', f6Desc: '파스텔 10종·다크모드 3종·커스텀 색상, 전역 단축키 녹화, 카테고리별 확장자 편집과 한국어·English·日本語 UI까지 모두 무료입니다.<br/>광고·회원가입·유료 잠금 없이 지금 바로 다운로드해 업무 속도를 높여보세요.',
+        f6Title: '파스텔·다크 13종 테마 & 100% 완전 무료', f6Desc: '파스텔 10종·다크모드 3종·커스텀 색상, 전역 단축키 녹화, 카테고리별 확장자 편집과 한국어·English·日本語·繁體中文 UI까지 모두 무료입니다.<br/>광고·회원가입·유료 잠금 없이 지금 바로 다운로드해 업무 속도를 높여보세요.',
         donateBadge: 'SUPPORT FREEWARE DEVELOPER',
         donateTitle: '하루 수십 번의 폴더 클릭과 탐색 시간을 아껴주었나요?',
         donateDesc: 'FINDRUN은 광고와 유료 잠금 없이 누구나 자유롭게 쓸 수 있습니다.<br/>커피 한 잔 정도의 가벼운 후원은 안정성 개선과 새 무료 유틸리티 개발에 직접 쓰입니다.',
@@ -675,14 +677,14 @@
         update3: '• Real-time subfolder monitoring (ReadDirectoryChangesW) with smart noise filtering for instant partial updates',
         update4: '• Expanded Scan Folders list in Settings (⚙) plus Korean Chosung, math (=), commands (>) & 13 themes',
         smartscreenTip: '💡 If Windows SmartScreen appears, click [More info] → [Run anyway].',
-        trustFree: '100% Free · Zero Ads', trustLight: 'No Admin Required · Ultra-Light', trustLocal: '100% Offline Local Indexing', trustLangs: 'KO · EN · JA UI',
+        trustFree: '100% Free · Zero Ads', trustLight: 'No Admin Required · Ultra-Light', trustLocal: '100% Offline Local Indexing', trustLangs: 'KO · EN · JA · 繁體中文 UI',
         mockBadge: 'Live Search Demo (Try typing below!)', mockClear: 'Clear',
         mockQuickTry: 'Try:',
         mockSearchPh: 'Search (e.g., mockup, ext:xlsx, =45000*1.1, >cmd, dup:...)',
         mockEmpty: 'No matching files or commands found.',
         mockHintLeft: 'Enter launches file · Folders open in Windows Explorer', mockHintRight: '📖 Built-in Syntax Guide',
         demoPerkText: 'Full app: 7 sort modes, Explorer preview & batch drag all free',
-        demoDonateLink: '☕ Enjoying it? Buy a coffee', findrunMockLangLabel: 'Supported (3 Languages):', findrunLangKo: 'Korean', findrunLangEn: 'English', findrunLangJa: 'Japanese',
+        demoDonateLink: '☕ Enjoying it? Buy a coffee', findrunMockLangLabel: 'Supported (4 Languages):', findrunLangKo: 'Korean', findrunLangEn: 'English', findrunLangJa: 'Japanese', findrunLangZhTW: 'Traditional Chinese',
         demoSectionTitle: 'Core Action Previews in Seconds',
         demoSectionDesc: 'See how FINDRUN searches in 0.1s to launch files or open Explorer windows,<br class="hidden sm:inline" /> pins top favorites, and previews documents on the right.',
         demo1Badge: 'DEMO 01 · Search & Instant Launch',
@@ -720,7 +722,7 @@
         f3Title: 'Power Search Operators, Math & Commands', f3Desc: 'Supports !exclude, ext:, re:regex, dup:duplicates, =math expressions, and >cmd system commands.<br/>Click the top 📖 icon anytime for a clean notepad-style syntax reference.',
         f4Title: 'Top Folder/App Favorites & Batch Drag-Out', f4Desc: 'Drag frequent folders and apps onto the top favorites bar with custom renaming and reordering.<br/>Select multiple search results and batch-drag them directly into external apps.',
         f5Title: 'Fast Index Cache & Instant UI Startup', f5Desc: 'Powered by os.scandir scanning, virtual list rendering, and partial folder re-indexing on file changes.<br/>Deferred startup tasks keep initial launch and Settings (⚙) opening snappy.',
-        f6Title: '13 Themes & 100% Free Forever', f6Desc: '10 pastel themes, 3 dark modes, custom colors, hotkey recording, extension filters, and English·한국어·日本語 UI are all free.<br/>Download now with zero ads, sign-ups, or paywalls.',
+        f6Title: '13 Themes & 100% Free Forever', f6Desc: '10 pastel themes, 3 dark modes, custom colors, hotkey recording, extension filters, and English·한국어·日本語·繁體中文 UI are all free.<br/>Download now with zero ads, sign-ups, or paywalls.',
         donateBadge: 'SUPPORT FREEWARE DEVELOPER',
         donateTitle: 'Did FINDRUN save dozens of folder clicks a day?',
         donateDesc: 'FINDRUN is completely free with zero ads or paywalls.<br/>A small coffee goes directly toward stability improvements and future free utilities.',
@@ -752,14 +754,14 @@
         update3: '• サブフォルダのリアルタイム変更監視(ReadDirectoryChangesW)とシステムノイズ除外で即座に部分更新',
         update4: '• 環境設定(⚙)の検索対象フォルダ一覧を拡大＆韓国語子音・数式(=)・コマンド(>)・13種テーマ対応',
         smartscreenTip: '💡 Windowsで保護警告が出た場合は［詳細情報］→［実行］をクリックしてください。',
-        trustFree: '広告・課金なしの完全無料', trustLight: '管理者権限不要・超軽量常駐', trustLocal: '100%オフラインローカル索引', trustLangs: 'KO · EN · JA対応',
+        trustFree: '広告・課金なしの完全無料', trustLight: '管理者権限不要・超軽量常駐', trustLocal: '100%オフラインローカル索引', trustLangs: 'KO · EN · JA · 繁體中文対応',
         mockBadge: 'リアルタイム検索体験（入力して試せます！）', mockClear: 'リセット',
         mockQuickTry: 'クイック入力:',
         mockSearchPh: '検索語を入力（例: デザイン, ext:xlsx, =45000*1.1, >cmd, dup:...）',
         mockEmpty: '一致するファイルやコマンドが見つかりません。',
         mockHintLeft: 'Enter ファイル起動 · フォルダは別エクスプローラー起動', mockHintRight: '📖 検索構文ガイド内蔵',
         demoPerkText: '製品版：7種並び替え・プレビュー・一括ドラッグすべて無料',
-        demoDonateLink: '☕ 便利ならコーヒー1杯で応援', findrunMockLangLabel: '対応言語（3言語）:', findrunLangKo: '韓国語', findrunLangEn: '英語', findrunLangJa: '日本語',
+        demoDonateLink: '☕ 便利ならコーヒー1杯で応援', findrunMockLangLabel: '対応言語（4言語）:', findrunLangKo: '韓国語', findrunLangEn: '英語', findrunLangJa: '日本語', findrunLangZhTW: '繁体字中国語',
         demoSectionTitle: '数秒でわかるコア機能の動きプレビュー',
         demoSectionDesc: '0.1秒検索からの即起動・別エクスプローラー表示、上部お気に入りバー固定、<br class="hidden sm:inline" />右側のハイブリッドプレビューパネルまで実際の操作感をご覧ください。',
         demo1Badge: 'DEMO 01 · 検索後のファイル・フォルダ即起動',
@@ -797,7 +799,7 @@
         f3Title: '高度検索演算子・計算機・システムコマンド', f3Desc: '!除外、ext:、re:正規表現、dup:重複検出に加え、=数式計算や >cmd コマンド実行に対応。<br/>上部の 📖 アイコンから見やすい検索構文ガイドをいつでも開けます。',
         f4Title: '上部お気に入りバー＆一括ドラッグ(Batch Drag)', f4Desc: 'よく使うフォルダやアプリを上部にドラッグ登録し、名前変更や並び替えが可能です。<br/>検索結果を複数選択して他アプリへ一括ドラッグできます。',
         f5Title: '高速キャッシュ＆軽快な起動・設定応答', f5Desc: 'os.scandir走査、仮想リスト描画、変更フォルダのみの部分再スキャンで軽快に動作。<br/>起動直後や設定(⚙)ボタン押下時の待ち時間も短縮しました。',
-        f6Title: 'パステル・ダーク13種テーマ＆完全無料', f6Desc: 'パステル10種・ダーク3種・カスタム配色、ホットキー録音、拡張子編集、日本語・English・한국어UIまで全て無料。<br/>広告や課金なしで今すぐダウンロードして作業効率を高めましょう。',
+        f6Title: 'パステル・ダーク13種テーマ＆完全無料', f6Desc: 'パステル10種・ダーク3種・カスタム配色、ホットキー録音、拡張子編集、日本語・English・한국어・繁體中文UIまで全て無料。<br/>広告や課金なしで今すぐダウンロードして作業効率を高めましょう。',
         donateBadge: 'SUPPORT FREEWARE DEVELOPER',
         donateTitle: '毎日のフォルダ操作や検索時間を短縮できましたか？',
         donateDesc: 'FINDRUNは広告や有料制限なしでどなたでも無料使えます。<br/>コーヒー1杯ほどの気軽なご支援は、安定性改善や新しい無料ツールの開発に役立てます。',
@@ -829,14 +831,14 @@
         update3: '• 实时监控子文件夹变更 (ReadDirectoryChangesW) 并过滤系统噪点，实现增量局部更新',
         update4: '• 扩大设置(⚙)中的搜索目标文件夹列表，支持韩文首字母、公式(=)、命令(>)与 13 款主题',
         smartscreenTip: '💡 若弹出 Windows 安全提示，请点击 [更多信息] → [仍要运行]。',
-        trustFree: '无广告无付费完全免费', trustLight: '无需管理员权限 · 超低内存常驻', trustLocal: '100% 纯离线本地索引', trustLangs: '支持 KO · EN · JA',
+        trustFree: '无广告无付费完全免费', trustLight: '无需管理员权限 · 超低内存常驻', trustLocal: '100% 纯离线本地索引', trustLangs: '支持 KO · EN · JA · 繁體中文',
         mockBadge: '实时搜索体验（可直接输入关键词测试！）', mockClear: '清空',
         mockQuickTry: '快速测试:',
         mockSearchPh: '输入关键词（如: 设计稿, ext:xlsx, =45000*1.1, >cmd, dup:...）',
         mockEmpty: '没有找到匹配的文件或命令。',
         mockHintLeft: 'Enter 启动文件 · 文件夹直接新开资源管理器', mockHintRight: '📖 内置搜索语法指南',
         demoPerkText: '完整版：7种排序、预览面板与批量拖拽全部免费',
-        demoDonateLink: '☕ 觉得好用？请喝杯咖啡', findrunMockLangLabel: '支持语言（3种）:', findrunLangKo: '韩语', findrunLangEn: '英语', findrunLangJa: '日语',
+        demoDonateLink: '☕ 觉得好用？请喝杯咖啡', findrunMockLangLabel: '支持语言（4种）:', findrunLangKo: '韩语', findrunLangEn: '英语', findrunLangJa: '日语', findrunLangZhTW: '繁体中文',
         demoSectionTitle: '数秒掌握核心交互动作动态预览',
         demoSectionDesc: '直观查看 0.1 秒搜索后直接启动文件或打开独立资源管理器、顶部收藏栏固定、<br class="hidden sm:inline" />以及右侧混合预览面板的真实体验。',
         demo1Badge: 'DEMO 01 · 搜索后即时启动文件与文件夹',
@@ -874,7 +876,7 @@
         f3Title: '高级搜索语法 · 计算器 · 系统命令', f3Desc: '支持 !排除、ext:、re:正则、dup:重复文件检测，以及 =公式计算与 >cmd 命令启动。<br/>点击顶部 📖 图标即可随时查看清晰的搜索语法说明。',
         f4Title: '顶部文件夹/应用收藏栏 & 批量拖拽', f4Desc: '将常用文件夹和程序图标拖入顶部收藏栏，支持重命名与拖拽调整顺序。<br/>支持多选搜索结果并一次性批量拖拽(Batch Drag)到其他软件。',
         f5Title: '高速索引缓存 & 更快启动与设置响应', f5Desc: '采用 os.scandir 高速遍历、虚拟列表渲染及变更目录局部重扫机制。<br/>优化启动与设置(⚙)弹窗加载流程，点击即开不卡顿。',
-        f6Title: '13 款柔和/深色主题 & 100% 永久免费', f6Desc: '10 款柔和配色、3 款深色模式、自定义颜色、快捷键录制、扩展名过滤及한국어、English、日本語界面全部免费。<br/>无广告无注册门槛，立即下载提升日常办公效率。',
+        f6Title: '13 款柔和/深色主题 & 100% 永久免费', f6Desc: '10 款柔和配色、3 款深色模式、自定义颜色、快捷键录制、扩展名过滤及한국어、English、日本語、繁體中文界面全部免费。<br/>无广告无注册门槛，立即下载提升日常办公效率。',
         donateBadge: 'SUPPORT FREEWARE DEVELOPER',
         donateTitle: 'FINDRUN 是否帮您省下了每天多次的文件夹查找时间？',
         donateDesc: 'FINDRUN 完全免费、无广告也无功能付费墙。<br/>一杯咖啡的轻松打赏将直接用于稳定性优化与新免费工具开发。',
@@ -889,6 +891,83 @@
         footerCopyright: '© 2026 All rights reserved.',
         footerGuide: '使用说明书', footerTerms: '使用条款与退款政策', footerPrivacy: '隐私政策', footerDonate: '☕ 打赏支持开发者',
         footerContactPrefix: '官方咨询与授权支持：', footerGithub: 'GitHub Releases', footerLocalNote: '100% Local Desktop Software'
+      },
+      'zh-TW': {
+        pageTitle: 'FINDRUN — 0.1秒極速檔案與程式啟動器 | SINYWORK LAB',
+        navGuide: '使用說明書', navPricing: 'MEMTODO 價格', navThemeToggle: '淺色模式',
+        mobTabDemo: '動圖演示', mobTabComp: '比較表', mobTabFeatures: '核心功能', mobTabDonate: '贊助', mobTabGuide: '指南',
+        heroBadge: 'SINYWORK LAB FREEWARE · 個人與企業 100% 免費',
+        heroTitleHtml: '檔案、資料夾與程式 0.1 秒<br />即時啟動 — FINDRUN',
+        heroDesc: '告別一層層點擊資料夾的繁瑣操作。<br/>只要輸入部分檔名或首字，0.1 秒內完成搜尋，檔案立即啟動、資料夾直接以獨立的 Windows 檔案總管視窗開啟。',
+        heroCtaDownload: 'Windows 版免費下載 (V1.0.2)', heroCtaGuide: 'FINDRUN 使用指南',
+        frVtTextHtml: 'VirusTotal 掃描: <strong>2 / 66</strong>（64家未檢出 · <code class="font-mono text-[11px] text-emerald-300">FINDRUN_Setup_V1.0.2.exe</code>）',
+        frVtLink: '查看報告 →',
+        updateTitle: '最新引擎與實用功能更新摘要',
+        update1: '• 採用 SQLite 索引資料庫、串流掃描與系統匣記憶體釋放，大幅降低記憶體占用',
+        update2: '• 新增 CAD (DWG/SolidWorks) 內建縮圖與無檢視器環境下的 PDF 首頁影像預覽備援',
+        update3: '• 即時監控子資料夾變更 (ReadDirectoryChangesW) 並過濾系統雜訊，實現增量局部更新',
+        update4: '• 擴大設定(⚙)中的搜尋目標資料夾清單，支援韓文初聲、算式(=)、指令(>)與 13 款主題',
+        smartscreenTip: '💡 若跳出 Windows 安全性提示，請點擊 [其他資訊] → [仍要執行]。',
+        trustFree: '無廣告無付費完全免費', trustLight: '無需系統管理員權限 · 超低記憶體常駐', trustLocal: '100% 純離線本機索引', trustLangs: '支援 KO · EN · JA · 繁體中文',
+        mockBadge: '即時搜尋體驗（可直接輸入關鍵字測試！）', mockClear: '清除',
+        mockQuickTry: '快速測試:',
+        mockSearchPh: '輸入關鍵字（例: 設計稿, ext:xlsx, =45000*1.1, >cmd, dup:...）',
+        mockEmpty: '找不到符合的檔案或指令。',
+        mockHintLeft: 'Enter 啟動檔案 · 資料夾直接另開檔案總管', mockHintRight: '📖 內建搜尋語法指南',
+        demoPerkText: '完整版：7種排序、預覽面板與批次拖曳全部免費',
+        demoDonateLink: '☕ 覺得好用？請喝杯咖啡', findrunMockLangLabel: '支援語言（4種）:', findrunLangKo: '韓文', findrunLangEn: '英文', findrunLangJa: '日文', findrunLangZhTW: '繁體中文',
+        demoSectionTitle: '數秒掌握核心互動動作動態預覽',
+        demoSectionDesc: '直觀查看 0.1 秒搜尋後直接啟動檔案或開啟獨立檔案總管、上方最愛列固定、<br class="hidden sm:inline" />以及右側混合預覽面板的真實體驗。',
+        demo1Badge: 'DEMO 01 · 搜尋後即時啟動檔案與資料夾',
+        demo1Title: '輸入關鍵字或初聲後按 Enter 直接開啟',
+        demo1Desc: '0.1 秒秒級搜尋目標項目，檔案直接以預設程式啟動，資料夾自動以獨立 Windows 檔案總管視窗開啟。',
+        demo2Badge: 'DEMO 02 · 上方資料夾與程式最愛列',
+        demo2Title: '將常用工作目錄與軟體固定在上方',
+        demo2Desc: '把高頻存取的資料夾與程式圖示拖入上方最愛列，支援重新命名與拖曳排序，按一下即可直達。',
+        demo3Badge: 'DEMO 03 · 右側混合預覽面板',
+        demo3Title: '無需開啟軟體，在右側直接預覽文件與 PPT',
+        demo3Desc: '透過右側預覽(👁️)面板流暢檢視 PDF、Office、PPT 與圖片；靠在螢幕最右側時自動向左智慧展開。',
+        compEyebrow: 'WHY CHOOSE FINDRUN',
+        compTitle: 'Windows 檔案總管 · Everything · FINDRUN 全面比較',
+        compDesc: '不僅擁有 0.1 秒級搜尋回應，更整合了初聲比對、文件混合預覽、捷徑最愛列、批次拖曳、計算機與系統指令啟動等高頻辦公能力。',
+        compColFeature: '比較項目', compColExplorer: 'Windows 檔案總管', compColEverything: 'Everything',
+        compR1: '搜尋速度與回應性', compR1E: '較慢（每次即時走訪磁碟）', compR1V: '極快（NTFS MFT 索引）', compR1F: '0.1秒即時搜尋（os.scandir + 快取 + 虛擬清單）',
+        compR2: '韓文初聲搜尋（例: ㅍㄹㅈㅌ）', compR2E: '不支援', compR2V: '預設不支援（需額外設定）', compR2F: '原生內建（僅輸入子音即可秒搜）',
+        compR3: '一體式啟動器（=算式, >指令, dup:, re:）', compR3E: '僅基礎檔案篩選', compR3V: '專注檔案搜尋語法', compR3F: '計算機(=) + 系統指令(>) + 重複檔案(dup:) + 正規式(re:)',
+        compR4: '文件 · PPT · 圖片預覽', compR4E: '僅限檔案總管視窗內', compR4V: '基礎預覽為主', compR4F: 'Windows Shell + PPT 隔離算繪與快取混合預覽',
+        compR5: '上方最愛列與批次拖曳', compR5E: '支援快速存取釘選', compR5V: '書籤選單方式', compR5F: '資料夾/應用程式拖曳固定 + 多選批次拖曳(Batch Drag)',
+        compR6: '執行權限 · 網路芳鄰 · 介面', compR6E: '一般權限 · 預設介面', compR6V: '需系統管理員權限/服務 · 經典介面', compR6F: '一般權限直接執行 · 支援網路目錄 · 13 款粉彩/深色主題',
+        adv1Tag: 'ADVANTAGE 01 · 常用優先與智慧排序',
+        adv1Title: '高頻開啟的檔案自動排在最前面',
+        adv1Desc: '自動記錄使用頻率與最近開啟歷史，結合前置比對權重，讓常用工作檔案始終出現在搜尋結果首位。',
+        adv2Tag: 'ADVANTAGE 02 · 搜尋到下一步操作無縫銜接',
+        adv2Title: '獨立檔案總管開啟資料夾 & 批次拖入 MEMTODO',
+        adv2Desc: '資料夾直接透過 Windows 檔案總管視窗開啟，也可在結果清單中多選檔案並批次拖曳至電子郵件或 MEMTODO 待辦卡片。',
+        adv3Tag: 'ADVANTAGE 03 · 企業內網環境零門檻執行',
+        adv3Title: '無需系統管理員權限，指定本機與網路目錄極速索引',
+        adv3Desc: '即使在限制系統管理員權限或背景服務的公司電腦上，也能以一般使用者權限直接執行並索引指定工作目錄。',
+        featEyebrow: 'SPEED & SIMPLICITY',
+        featMainTitle: '雙手離開滑鼠的瞬間，辦公效率全面提速。',
+        f1Title: '資料夾直接開啟檔案總管 & 7 種排序', f1Desc: '選取資料夾即可直接彈出獨立 Windows 檔案總管視窗繼續操作。<br/>支援關聯度、最新、最舊、名稱、大小、副檔名等 7 種排序一鍵切換。',
+        f2Title: '檔案總管級預覽 & 智慧靠邊展開', f2Desc: '透過 Windows Shell 與 PPT 隔離算繪快取流暢預覽文件、圖面與圖片。<br/>靠在螢幕最右側時自動向左展開，關閉預覽後恢復原位。',
+        f3Title: '進階搜尋語法 · 計算機 · 系統指令', f3Desc: '支援 !排除、ext:、re:正規式、dup:重複檔案偵測，以及 =算式計算與 >cmd 指令啟動。<br/>點擊頂部 📖 圖示即可隨時檢視清晰的搜尋語法說明。',
+        f4Title: '上方資料夾/應用程式最愛列 & 批次拖曳', f4Desc: '將常用資料夾和程式圖示拖入上方最愛列，支援重新命名與拖曳調整順序。<br/>支援多選搜尋結果並一次性批次拖曳(Batch Drag)到其他軟體。',
+        f5Title: '高速索引快取 & 更快啟動與設定回應', f5Desc: '採用 os.scandir 高速走訪、虛擬清單算繪及變更目錄局部重掃機制。<br/>最佳化啟動與設定(⚙)彈窗載入流程，點擊即開不卡頓。',
+        f6Title: '13 款粉彩/深色主題 & 100% 永久免費', f6Desc: '10 款粉彩配色、3 款深色模式、自訂顏色、快捷鍵錄製、副檔名過濾及한국어、English、日本語、繁體中文介面全部免費。<br/>無廣告無註冊門檻，立即下載提升日常辦公效率。',
+        donateBadge: 'SUPPORT FREEWARE DEVELOPER',
+        donateTitle: 'FINDRUN 是否幫您省下了每天多次的資料夾尋找時間？',
+        donateDesc: 'FINDRUN 完全免費、無廣告也無功能付費牆。<br/>一杯咖啡的輕鬆贊助將直接用於穩定性最佳化與新免費工具開發。',
+        donatePerks1Title: '⚡ 切身省時', donatePerks1Desc: '每天少點 20 次資料夾，每月節省數百次操作',
+        donatePerks2Title: '☕ 零壓力支持', donatePerks2Desc: '無訂閱無解鎖門檻，想支持時請喝杯咖啡即可',
+        donatePerks3Title: '🛠️ 助力持續更新', donatePerks3Desc: '用於版本建置維護與下一款免費桌面工具研發',
+        donateCta: '請開發者喝杯咖啡 (Buy Me a Coffee)',
+        donateFeedbackCta: '💬 功能建議與問題回報',
+        memtodoBannerTitle: '桌面便利貼、行事曆與檔案一體化管理，MEMTODO',
+        memtodoBannerDesc: '將 FINDRUN 搜尋到的檔案與資料夾直接拖入 MEMTODO 待辦卡片關聯，一次付費終身擁有。',
+        memtodoBannerCta: '查看 MEMTODO',
+        footerCopyright: '© 2026 All rights reserved.',
+        footerGuide: '使用說明書', footerTerms: '使用條款與退款政策', footerPrivacy: '隱私權政策', footerDonate: '☕ 贊助支持開發者',
+        footerContactPrefix: '官方諮詢與授權支援：', footerGithub: 'GitHub Releases', footerLocalNote: '100% Local Desktop Software'
       }
     };
 
@@ -896,7 +975,8 @@
       'ko': '✓ sinyworklab@gmail.com 주소가 복사되었습니다. 사용 중인 메일로 보내주세요!',
       'en': '✓ Copied sinyworklab@gmail.com to clipboard! Paste it into your email client.',
       'ja': '✓ sinyworklab@gmail.com をコピーしました！お使いのメールに貼り付けて送信してください。',
-      'zh-CN': '✓ 已复制 sinyworklab@gmail.com！请粘贴到您的邮箱中发送。'
+      'zh-CN': '✓ 已复制 sinyworklab@gmail.com！请粘贴到您的邮箱中发送。',
+      'zh-TW': '✓ 已複製 sinyworklab@gmail.com！請貼上至您的電子郵件信箱寄出。'
     };
 
     async function copySupportEmail(triggerEl) {
@@ -938,7 +1018,8 @@
         'ko': isDark ? '라이트모드' : '다크모드',
         'en': isDark ? 'Light Mode' : 'Dark Mode',
         'ja': isDark ? 'ライトモード' : 'ダークモード',
-        'zh-CN': isDark ? '浅色模式' : '深色模式'
+        'zh-CN': isDark ? '浅色模式' : '深色模式',
+        'zh-TW': isDark ? '淺色模式' : '深色模式'
       };
       span.textContent = labels[lang] || labels['ko'];
     }
@@ -1048,6 +1129,14 @@
         { type: 'calc', name: '🧮 计算结果: 49,500  (=45000*1.1)', path: '按 Enter 将 49500 复制到剪贴板', badge: 'Copy' },
         { type: 'app', name: '💻 > cmd — 命令提示符', path: 'cmd.exe · 在新控制台窗口中立即运行', badge: 'Run' },
         { type: 'dup', name: '📑 方案演示文稿_副本.pptx  [疑似重复 · 12.4 MB]', path: 'D:\Work\Backup\2026_Proposal', badge: 'dup:' }
+      ],
+      'zh-TW': [
+        { type: 'folder', name: '01_UI設計稿_最終目錄  [獨立檔案總管視窗開啟]', path: 'D:\Work\2026_Launch\Design_Assets', badge: 'Explorer' },
+        { type: 'file', name: '2026_下半年_專案排期表.xlsx  [142 KB]', path: 'D:\Work\2026_Launch\Schedule', badge: 'Enter' },
+        { type: 'file', name: '週會紀錄_v2.pdf  [1.8 MB]', path: 'D:\Work\Meetings\2026_11', badge: 'Enter' },
+        { type: 'calc', name: '🧮 計算結果: 49,500  (=45000*1.1)', path: '按 Enter 將 49500 複製到剪貼簿', badge: 'Copy' },
+        { type: 'app', name: '💻 > cmd — 命令提示字元', path: 'cmd.exe · 在新主控台視窗中立即執行', badge: 'Run' },
+        { type: 'dup', name: '📑 方案簡報_副本.pptx  [疑似重複 · 12.4 MB]', path: 'D:\Work\Backup\2026_Proposal', badge: 'dup:' }
       ]
     };
 
@@ -1121,7 +1210,10 @@
       const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
       if (browserLang.startsWith('ko')) return 'ko';
       if (browserLang.startsWith('ja')) return 'ja';
-      if (browserLang.startsWith('zh')) return 'zh-CN';
+      if (browserLang.startsWith('zh')) {
+        if (browserLang.includes('tw') || browserLang.includes('hk') || browserLang.includes('mo') || browserLang.includes('hant')) return 'zh-TW';
+        return 'zh-CN';
+      }
       return 'en';
     }
 

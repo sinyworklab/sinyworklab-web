@@ -22,7 +22,7 @@
       word-break: keep-all;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    html[lang="ja"] body, html[lang="zh-CN"] body {
+    html[lang="ja"] body, html[lang="zh-CN"] body, html[lang="zh-TW"] body {
       word-break: normal;
       overflow-wrap: anywhere;
     }
@@ -66,6 +66,7 @@
             <option value="en">English</option>
             <option value="ja">日本語</option>
             <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
           </select>
         </div>
 
@@ -242,6 +243,25 @@
         footerNoteHtml: '<p>• 授权密钥永久绑定首次登记的 <strong>1 台 PC/Mac（1 个 HWID）</strong>。</p><p>• 联系邮箱：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a> · <a href="terms.html" class="underline">使用条款与退款政策</a></p>',
         footerTerms: '使用条款',
         footerPrivacy: '隐私政策'
+      },
+      'zh-TW': {
+        pageTitle: 'SINYWORK LAB — MEMTODO PRO 付款完成與授權金鑰申請',
+        backHome: '返回首頁',
+        themeLight: '淺色模式',
+        themeDark: '深色模式',
+        title: 'MEMTODO PRO 付款已完成！',
+        descHtml: '請在下方輸入您的<strong>付款信箱（或訂單編號）</strong>以及 MEMTODO 頂部皇冠(👑)圖示中顯示的<strong>16 位設備碼（HWID）</strong>並寄送給我們。核實後將在 <strong>24 個工作小時內（通常 1~3 小時）</strong>寄送永久啟用金鑰。',
+        labelOrder: '1. 付款信箱或訂單編號 (Order ID)',
+        phOrder: '例如: buyer@email.com 或 Polar 訂單編號',
+        labelHwid: '2. MEMTODO 16 位設備識別碼 (HWID)',
+        phHwid: '例如: B1F4-98A2-CC01-33E9',
+        mailBtn: '立即透過電子郵件申請授權金鑰',
+        copyBtn: '複製申請範本',
+        kakaoBtn: '透過 KakaoTalk 傳送',
+        copyToast: '✓ 申請範本已複製！請貼上並寄送至 sinyworklab@gmail.com。',
+        footerNoteHtml: '<p>• 授權金鑰永久綁定首次登記的 <strong>1 台 PC/Mac（1 個 HWID）</strong>。</p><p>• 聯絡信箱：<a href="mailto:sinyworklab@gmail.com" class="text-blue-600 dark:text-blue-400 font-bold underline">sinyworklab@gmail.com</a> · <a href="terms.html" class="underline">使用條款與退款政策</a></p>',
+        footerTerms: '使用條款',
+        footerPrivacy: '隱私權政策'
       }
     };
 
@@ -290,7 +310,10 @@
       const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
       if (browserLang.startsWith('ko')) return 'ko';
       if (browserLang.startsWith('ja')) return 'ja';
-      if (browserLang.startsWith('zh')) return 'zh-CN';
+      if (browserLang.startsWith('zh')) {
+        if (browserLang.includes('tw') || browserLang.includes('hk') || browserLang.includes('mo') || browserLang.includes('hant')) return 'zh-TW';
+        return 'zh-CN';
+      }
       return 'en';
     }
 
